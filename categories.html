@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NovaTech — Categorías</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&family=Syne:wght@700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+
+  <div class="ambient ambient-1"></div>
+  <div class="ambient ambient-2"></div>
+
+  <!-- ── Header ── -->
+  <header class="header">
+    <div class="container navbar">
+      <div class="logo">Nova<span>Tech</span></div>
+      <nav class="nav-menu">
+        <a href="./index.html">Inicio</a>
+        <a href="./products.html">Productos</a>
+        <a href="./categories.html" class="active">Categorías</a>
+        <a href="./resenas.html">Mis reseñas</a>
+        <a href="./pedidos.html">Mis pedidos</a>
+      </nav>
+      <div class="nav-actions" id="navActions"></div>
+    </div>
+  </header>
+
+  <!-- ── Categories Hero ── -->
+  <section class="cat-hero">
+    <div class="container">
+      <div class="label">Explorar</div>
+      <h1>Categorías</h1>
+      <p>Selecciona una categoría para ver los productos disponibles.</p>
+    </div>
+  </section>
+
+  <!-- ── Category Grid + Products ── -->
+  <section class="cat-section">
+    <div class="container">
+
+      <!-- Category selector grid -->
+      <div class="cat-grid" id="categoryGrid">
+
+        <button class="cat-tile active" data-cat="all">
+          <div class="cat-tile-icon">
+            <i class="ri-apps-line"></i>
+          </div>
+          <span>Todo</span>
+          <small id="allCount">…</small>
+        </button>
+
+      </div>
+
+      <!-- Active category label -->
+      <div class="cat-result-header">
+        <div class="cat-result-title">
+          <span class="label">Mostrando</span>
+          <h2 id="activeCatName">Todos los productos</h2>
+        </div>
+        <span class="cat-result-count" id="resultCount">6 resultados</span>
+      </div>
+
+      <!-- Products grid -->
+      <div class="products-grid" id="catProductsContainer"></div>
+
+      <!-- Empty state -->
+      <div class="cat-empty" id="catEmpty" style="display:none;">
+        <i class="ri-inbox-line"></i>
+        <p>No hay productos en esta categoría aún.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <script src="./js/api.js"></script>
+  <script src="./js/app.js"></script>
+  <script>updateCartBadge();</script>
+  <script src="./js/categories.js"></script>
+  <script src="./js/navbar-auth.js"></script>
+</body>
+</html>

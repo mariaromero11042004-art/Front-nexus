@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NovaTech — Mis Pedidos</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&family=Syne:wght@700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet">
+  <link rel="stylesheet" href="./css/style.css">
+
+  <style>
+    .pedidos-page {
+      min-height: 100vh;
+      padding: 120px 0 5rem;
+    }
+
+    .pedidos-hero {
+      margin-bottom: 3rem;
+    }
+    .pedidos-eyebrow {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 0.8rem;
+    }
+    .pedidos-eyebrow::before {
+      content: '';
+      width: 20px; height: 1px;
+      background: var(--accent);
+      opacity: 0.6;
+    }
+    .pedidos-hero h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin-bottom: 0.6rem;
+    }
+    .pedidos-hero p {
+      color: var(--text-2);
+      font-size: 0.95rem;
+    }
+
+    .pedidos-toolbar {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.8rem;
+      flex-wrap: wrap;
+    }
+    .filter-tabs {
+      display: flex;
+      gap: 0.4rem;
+      background: var(--glass);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.35rem;
+    }
+    .filter-tab {
+      padding: 0.4rem 1rem;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--text-3);
+      cursor: pointer;
+      border: none;
+      background: none;
+      transition: var(--t);
+    }
+    .filter-tab.active {
+      background: var(--accent-dim);
+      color: var(--accent);
+      border: 1px solid rgba(0,229,255,0.2);
+    }
+    .filter-tab:hover:not(.active) { color: var(--text-1); }
+
+    .btn-refresh {
+      height: 38px;
+      padding: 0 1rem;
+      border-radius: var(--radius-sm);
+      background: var(--glass);
+      border: 1px solid var(--border-light);
+      color: var(--text-2);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      transition: var(--t);
+      margin-left: auto;
+    }
+    .btn-refresh:hover { background: var(--glass-hover); color: var(--text-1); }
+
+    .pedidos-count {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--text-3);
+      padding: 0.3rem 0.8rem;
+      background: var(--glass);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+    }
+
+    .pedidos-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .pedido-card {
+      background: var(--glass);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      transition: border-color var(--t), box-shadow var(--t);
+    }
+    .pedido-card:hover { border-color: rgba(0,229,255,0.15); }
+
+    .pedido-card-head {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1.3rem 1.8rem;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .pedido-id {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .pedido-fecha {
+      font-size: 0.78rem;
+      color: var(--text-3);
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+    .pedido-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.22rem 0.75rem;
+      border-radius: 20px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+    }
+    .pedido-status::before {
+      content: '';
+      width: 6px; height: 6px;
+      border-radius: 50%;
+    }
+    .st-pendiente  { background: rgba(251,191,36,0.1);  color: #fbbf24; border: 1px solid rgba(251,191,36,0.25); }
+    .st-pendiente::before  { background: #fbbf24; }
+    .st-pagado     { background: rgba(0,229,255,0.08);  color: var(--accent); border: 1px solid rgba(0,229,255,0.2); }
+    .st-pagado::before     { background: var(--accent); }
+    .st-enviado    { background: rgba(99,102,241,0.12); color: #818cf8; border: 1px solid rgba(99,102,241,0.3); }
+    .st-enviado::before    { background: #818cf8; }
+    .st-entregado  { background: rgba(74,222,128,0.1);  color: #4ade80; border: 1px solid rgba(74,222,128,0.25); }
+    .st-entregado::before  { background: #4ade80; }
+    .st-cancelado  { background: rgba(248,113,113,0.1); color: #f87171; border: 1px solid rgba(248,113,113,0.25); }
+    .st-cancelado::before  { background: #f87171; }
+
+    .pedido-total-badge {
+      margin-left: auto;
+      font-family: 'Syne', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--text-1);
+    }
+    .pedido-total-badge span {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 400;
+      color: var(--text-3);
+      margin-right: 0.3rem;
+    }
+
+    .pedido-card-body {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+    }
+    @media(max-width: 640px) { .pedido-card-body { grid-template-columns: 1fr; } }
+
+    .pedido-info-block {
+      padding: 1.4rem 1.8rem;
+      border-right: 1px solid var(--border);
+    }
+    .pedido-info-block:last-child { border-right: none; }
+    .pedido-block-label {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.58rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-3);
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      margin-bottom: 1rem;
+    }
+    .pedido-block-label i { font-size: 0.8rem; color: var(--accent); }
+
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.4rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.03);
+      font-size: 0.83rem;
+    }
+    .info-row:last-child { border-bottom: none; }
+    .info-row .lbl { color: var(--text-3); font-size: 0.78rem; }
+    .info-row .val { color: var(--text-1); font-weight: 500; text-align: right; max-width: 60%; }
+
+    .envio-status-row {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-top: 0.8rem;
+      padding-top: 0.8rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .no-envio-msg {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.8rem;
+      color: var(--text-3);
+      font-style: italic;
+      padding: 0.5rem 0;
+    }
+
+    .pedidos-empty {
+      text-align: center;
+      padding: 5rem 2rem;
+      color: var(--text-3);
+    }
+    .pedidos-empty i {
+      font-size: 3rem;
+      display: block;
+      margin-bottom: 1rem;
+      opacity: 0.5;
+    }
+    .pedidos-empty h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--text-2);
+      margin-bottom: 0.5rem;
+    }
+    .pedidos-empty p { font-size: 0.875rem; margin-bottom: 1.5rem; }
+    .btn-ir-tienda {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      height: 44px;
+      padding: 0 1.5rem;
+      background: var(--accent);
+      color: var(--bg);
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      font-size: 0.875rem;
+      text-decoration: none;
+      transition: var(--t);
+    }
+    .btn-ir-tienda:hover { box-shadow: var(--accent-glow); transform: translateY(-2px); }
+
+    .pedidos-loading {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 5rem 2rem;
+      gap: 1rem;
+      color: var(--text-3);
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .spinner {
+      width: 36px; height: 36px;
+      border: 2px solid var(--border);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+    }
+
+    .timeline {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      margin-top: 1rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+    }
+    .tl-step {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      font-size: 0.65rem;
+      color: var(--text-3);
+      text-align: center;
+      gap: 0.4rem;
+    }
+    .tl-step::before {
+      content: '';
+      position: absolute;
+      top: 11px;
+      left: 50%;
+      width: 100%;
+      height: 2px;
+      background: var(--border);
+      z-index: 0;
+    }
+    .tl-step:last-child::before { display: none; }
+    .tl-dot {
+      width: 22px; height: 22px;
+      border-radius: 50%;
+      border: 2px solid var(--border);
+      background: var(--bg-2);
+      z-index: 1;
+      display: grid;
+      place-items: center;
+      font-size: 0.6rem;
+    }
+    .tl-step.done .tl-dot {
+      background: var(--accent-dim);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .tl-step.done::before { background: var(--accent); opacity: 0.3; }
+    .tl-step.done { color: var(--text-2); }
+    .tl-step.current .tl-dot {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--bg);
+      box-shadow: 0 0 12px rgba(0,229,255,0.4);
+    }
+    .tl-step.current { color: var(--accent); font-weight: 600; }
+
+    /* ── Reseña ─────────────────────────────────────────────────────────── */
+    .productos-pedido {
+      padding: 0 1.8rem 1.2rem;
+      border-top: 1px solid var(--border);
+    }
+    .productos-pedido-label {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.58rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-3);
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 1rem 0 0.8rem;
+    }
+    .productos-pedido-label i { font-size: 0.8rem; color: var(--accent); }
+    .producto-pedido-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.55rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+      gap: 1rem;
+    }
+    .producto-pedido-row:last-child { border-bottom: none; }
+    .producto-pedido-info { font-size: 0.83rem; color: var(--text-1); }
+    .producto-pedido-info small { display: block; font-size: 0.72rem; color: var(--text-3); margin-top: 0.1rem; }
+    .btn-resena {
+      flex-shrink: 0;
+      height: 30px;
+      padding: 0 0.9rem;
+      border-radius: 8px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      border: 1px solid rgba(0,229,255,0.3);
+      background: var(--accent-dim);
+      color: var(--accent);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: var(--t);
+    }
+    .btn-resena:hover { background: rgba(0,229,255,0.15); box-shadow: 0 0 12px rgba(0,229,255,0.2); }
+    .btn-resena.ya-reseno {
+      border-color: rgba(74,222,128,0.3);
+      background: rgba(74,222,128,0.08);
+      color: #4ade80;
+      cursor: default;
+      pointer-events: none;
+    }
+
+    /* Modal reseña */
+    .resena-overlay {
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,0.7);
+      backdrop-filter: blur(6px);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.2s;
+    }
+    .resena-overlay.open { opacity: 1; pointer-events: all; }
+    .resena-modal {
+      background: var(--bg-2);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 2rem;
+      width: 100%;
+      max-width: 460px;
+      transform: translateY(20px);
+      transition: transform 0.25s;
+    }
+    .resena-overlay.open .resena-modal { transform: translateY(0); }
+    .resena-modal h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 800;
+      margin-bottom: 0.3rem;
+    }
+    .resena-modal .subtitle { font-size: 0.82rem; color: var(--text-3); margin-bottom: 1.5rem; }
+    .stars-input {
+      display: flex;
+      gap: 0.4rem;
+      margin-bottom: 1.2rem;
+    }
+    .stars-input button {
+      font-size: 1.6rem;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--border);
+      transition: color 0.15s, transform 0.15s;
+      line-height: 1;
+    }
+    .stars-input button.active { color: #fbbf24; }
+    .stars-input button:hover { transform: scale(1.2); }
+    .resena-field {
+      margin-bottom: 1rem;
+    }
+    .resena-field label { display: block; font-size: 0.78rem; color: var(--text-3); margin-bottom: 0.4rem; }
+    .resena-field input,
+    .resena-field textarea {
+      width: 100%;
+      background: var(--glass);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      color: var(--text-1);
+      font-family: inherit;
+      font-size: 0.87rem;
+      padding: 0.6rem 0.9rem;
+      outline: none;
+      transition: border-color 0.2s;
+      box-sizing: border-box;
+    }
+    .resena-field input:focus,
+    .resena-field textarea:focus { border-color: var(--accent); }
+    .resena-field textarea { resize: vertical; min-height: 90px; }
+    .resena-actions {
+      display: flex;
+      gap: 0.7rem;
+      margin-top: 1.4rem;
+    }
+    .btn-cancelar-resena {
+      flex: 1;
+      height: 42px;
+      border-radius: var(--radius-sm);
+      background: var(--glass);
+      border: 1px solid var(--border);
+      color: var(--text-2);
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: var(--t);
+    }
+    .btn-cancelar-resena:hover { background: var(--glass-hover); }
+    .btn-enviar-resena {
+      flex: 2;
+      height: 42px;
+      border-radius: var(--radius-sm);
+      background: var(--accent);
+      border: none;
+      color: var(--bg);
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: var(--t);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+    }
+    .btn-enviar-resena:hover { box-shadow: var(--accent-glow); }
+    .btn-enviar-resena:disabled { opacity: 0.5; cursor: not-allowed; }
+  </style>
+</head>
+<body>
+
+  <div class="ambient ambient-1"></div>
+  <div class="ambient ambient-2"></div>
+
+  <header class="header">
+    <div class="container navbar">
+      <div class="logo">Nova<span>Tech</span></div>
+      <nav class="nav-menu">
+        <a href="./index.html">Inicio</a>
+        <a href="./products.html">Productos</a>
+        <a href="./categories.html">Categorías</a>
+        <a href="./resenas.html">Mis reseñas</a>
+        <a href="./pedidos.html" class="active">Mis pedidos</a>
+      </nav>
+      <div class="nav-actions" id="navActions"></div>
+    </div>
+  </header>
+
+  <section class="pedidos-page">
+    <div class="container">
+
+      <div class="pedidos-hero">
+        <div class="pedidos-eyebrow"><i class="ri-shopping-bag-3-line"></i> Cuenta</div>
+        <h1>Mis pedidos</h1>
+        <p>Historial de compras y seguimiento de envíos</p>
+      </div>
+
+      <div class="pedidos-toolbar">
+        <div class="filter-tabs" id="filterTabs">
+          <button class="filter-tab active" data-filter="todos">Todos</button>
+          <button class="filter-tab" data-filter="pendiente">Pendientes</button>
+          <button class="filter-tab" data-filter="pagado">Pagados</button>
+          <button class="filter-tab" data-filter="entregado">Entregados</button>
+        </div>
+        <span class="pedidos-count" id="pedidosCount">0 pedidos</span>
+        <button class="btn-refresh" onclick="loadPedidos()">
+          <i class="ri-refresh-line"></i> Actualizar
+        </button>
+      </div>
+
+      <div id="pedidosContainer">
+        <div class="pedidos-loading">
+          <div class="spinner"></div>
+          <span>Cargando tus pedidos…</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ── Modal Reseña ── -->
+  <div class="resena-overlay" id="resenaOverlay">
+    <div class="resena-modal">
+      <h3>Dejar reseña</h3>
+      <p class="subtitle" id="resenaProductoNombre"></p>
+
+      <div class="stars-input" id="starsInput">
+        <button type="button" data-val="1">★</button>
+        <button type="button" data-val="2">★</button>
+        <button type="button" data-val="3">★</button>
+        <button type="button" data-val="4">★</button>
+        <button type="button" data-val="5">★</button>
+      </div>
+
+      <div class="resena-field">
+        <label>Título (opcional)</label>
+        <input type="text" id="resenaTitulo" placeholder="Resumen de tu experiencia">
+      </div>
+      <div class="resena-field">
+        <label>Comentario *</label>
+        <textarea id="resenaComentario" placeholder="Cuéntanos qué te pareció el producto…"></textarea>
+      </div>
+      <div class="resena-field">
+        <label>Etiquetas (separadas por coma, opcional)</label>
+        <input type="text" id="resenaEtiquetas" placeholder="batería, rendimiento, diseño">
+      </div>
+
+      <div class="resena-actions">
+        <button class="btn-cancelar-resena" onclick="cerrarModalResena()">Cancelar</button>
+        <button class="btn-enviar-resena" id="btnEnviarResena" onclick="enviarResena()">
+          <i class="ri-send-plane-line"></i> Enviar reseña
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./js/api.js"></script>
+  <script src="./js/app.js"></script>
+  <script src="./js/navbar-auth.js"></script>
+  <script>
+    const session = getSession();
+    if (!session) { window.location.href = './login.html'; }
+    const _rol = session && session.usuario ? session.usuario.rol : null;
+    if (_rol === 'admin' || _rol === 'administrador') { window.location.href = './admin.html'; }
+
+    let todosLosPedidos = [];
+    let filtroActivo = 'todos';
+
+    function fmt(dateStr) {
+      if (!dateStr) return '—';
+      return new Date(dateStr).toLocaleDateString('es-CO', { day: '2-digit', month: 'short', year: 'numeric' });
+    }
+    function money(v) {
+      return v != null ? '$' + Number(v).toLocaleString('es-CO') : '—';
+    }
+    function statusCls(estado) {
+      const map = { pendiente:'st-pendiente', pagado:'st-pagado', enviado:'st-enviado', entregado:'st-entregado', cancelado:'st-cancelado' };
+      return map[estado] || 'st-pendiente';
+    }
+
+    function getTimelineSteps(estado) {
+      const steps = [
+        { key: 'pendiente', label: 'Pedido', icon: 'ri-file-list-3-line' },
+        { key: 'pagado',    label: 'Pago',   icon: 'ri-bank-card-line' },
+        { key: 'enviado',   label: 'Envío',  icon: 'ri-truck-line' },
+        { key: 'entregado', label: 'Entrega',icon: 'ri-checkbox-circle-line' },
+      ];
+      const order = ['pendiente','pagado','enviado','entregado'];
+      const idx = order.indexOf(estado);
+      return steps.map((s, i) => {
+        const cls = i < idx ? 'done' : i === idx ? 'current' : '';
+        return `<div class="tl-step ${cls}">
+          <div class="tl-dot"><i class="${s.icon}"></i></div>
+          ${s.label}
+        </div>`;
+      }).join('');
+    }
+
+    function renderPedidoCard(p) {
+      const isPagado = p.pago != null;
+      const hasEnvio = p.envio != null;
+      const showTimeline = ['pagado','enviado','entregado'].includes(p.estado_pedido);
+
+      const pagoBlock = isPagado
+        ? `<div class="pedido-info-block">
+            <div class="pedido-block-label"><i class="ri-bank-card-line"></i> Pago</div>
+            <div class="info-row"><span class="lbl">Método</span><span class="val">${p.pago.metodo_pago || '—'}</span></div>
+            <div class="info-row"><span class="lbl">Monto</span><span class="val">${money(p.pago.monto)}</span></div>
+            <div class="info-row"><span class="lbl">Fecha</span><span class="val">${fmt(p.pago.fecha_pago)}</span></div>
+          </div>`
+        : `<div class="pedido-info-block">
+            <div class="pedido-block-label"><i class="ri-bank-card-line"></i> Pago</div>
+            <div class="no-envio-msg"><i class="ri-time-line"></i> Pago pendiente</div>
+          </div>`;
+
+      const envioBlock = hasEnvio
+        ? `<div class="pedido-info-block">
+            <div class="pedido-block-label"><i class="ri-truck-line"></i> Envío</div>
+            <div class="info-row"><span class="lbl">Dirección</span><span class="val">${p.envio.direccion_entrega || '—'}</span></div>
+            <div class="info-row"><span class="lbl">Fecha envío</span><span class="val">${fmt(p.envio.fecha_envio)}</span></div>
+            <div class="info-row"><span class="lbl">Entrega estimada</span><span class="val">${fmt(p.envio.fecha_entrega)}</span></div>
+            <div class="envio-status-row">
+              <span class="pedido-status ${statusCls(p.envio.estado_envio)}">${p.envio.estado_envio || '—'}</span>
+            </div>
+          </div>`
+        : isPagado
+          ? `<div class="pedido-info-block">
+              <div class="pedido-block-label"><i class="ri-truck-line"></i> Envío</div>
+              <div class="no-envio-msg"><i class="ri-loader-3-line"></i> Tu pedido está siendo preparado</div>
+            </div>`
+          : `<div class="pedido-info-block">
+              <div class="pedido-block-label"><i class="ri-truck-line"></i> Envío</div>
+              <div class="no-envio-msg"><i class="ri-lock-line"></i> Disponible tras el pago</div>
+            </div>`;
+
+      // Productos del pedido
+      const productosHtml = (p.productos && p.productos.length)
+        ? `<div class="productos-pedido">
+            <div class="productos-pedido-label"><i class="ri-shopping-bag-line"></i> Productos</div>
+            ${p.productos.map(prod => {
+              const yaReseno = prod._ya_reseno;
+              const btnResena = p.estado_pedido === 'entregado'
+                ? `<button class="btn-resena ${yaReseno ? 'ya-reseno' : ''}"
+                     onclick="${yaReseno ? '' : `abrirModalResena('${prod.codigo}','${prod.nombre.replace(/'/g,"\\'")}',${p.cedula_cliente})`}"
+                   >
+                     <i class="${yaReseno ? 'ri-checkbox-circle-line' : 'ri-star-line'}"></i>
+                     ${yaReseno ? 'Reseñada' : 'Reseñar'}
+                   </button>`
+                : '';
+              return `<div class="producto-pedido-row">
+                <div class="producto-pedido-info">
+                  ${prod.nombre}
+                  <small>${prod.cantidad} × $${Number(prod.precio_unitario).toLocaleString('es-CO')}</small>
+                </div>
+                ${btnResena}
+              </div>`;
+            }).join('')}
+          </div>`
+        : '';
+
+      const timeline = showTimeline
+        ? `<div style="padding:0 1.8rem 1.4rem;border-top:1px solid var(--border)">
+            <div class="timeline">${getTimelineSteps(p.estado_pedido)}</div>
+          </div>`
+        : '';
+
+      return `<div class="pedido-card" data-estado="${p.estado_pedido}">
+        <div class="pedido-card-head">
+          <span class="pedido-id">Pedido #${p.id_pedido}</span>
+          <span class="pedido-fecha"><i class="ri-calendar-line"></i> ${fmt(p.fecha_pedido)}</span>
+          <span class="pedido-status ${statusCls(p.estado_pedido)}">${p.estado_pedido || 'pendiente'}</span>
+          <span class="pedido-total-badge"><span>Total</span>${money(p.total)}</span>
+        </div>
+        <div class="pedido-card-body">
+          ${pagoBlock}
+          ${envioBlock}
+        </div>
+        ${productosHtml}
+        ${timeline}
+      </div>`;
+    }
+
+    function renderLista(pedidos) {
+      const container = document.getElementById('pedidosContainer');
+      const count = document.getElementById('pedidosCount');
+
+      if (!pedidos.length) {
+        count.textContent = '0 pedidos';
+        if (filtroActivo === 'todos') {
+          container.innerHTML = `<div class="pedidos-empty">
+            <i class="ri-shopping-bag-3-line"></i>
+            <h3>Aún no tienes pedidos</h3>
+            <p>Explora nuestro catálogo y haz tu primera compra.</p>
+            <a href="./products.html" class="btn-ir-tienda"><i class="ri-arrow-right-line"></i> Ir a la tienda</a>
+          </div>`;
+        } else {
+          container.innerHTML = `<div class="pedidos-empty">
+            <i class="ri-filter-off-line"></i>
+            <h3>Sin resultados</h3>
+            <p>No tienes pedidos con estado "<strong>${filtroActivo}</strong>".</p>
+          </div>`;
+        }
+        return;
+      }
+
+      count.textContent = pedidos.length + (pedidos.length === 1 ? ' pedido' : ' pedidos');
+      container.innerHTML = `<div class="pedidos-list">${pedidos.map(renderPedidoCard).join('')}</div>`;
+    }
+
+    function aplicarFiltro(filtro) {
+      filtroActivo = filtro;
+      document.querySelectorAll('.filter-tab').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.filter === filtro);
+      });
+      const filtrados = filtro === 'todos'
+        ? todosLosPedidos
+        : todosLosPedidos.filter(p => p.estado_pedido === filtro);
+      renderLista(filtrados);
+    }
+
+    document.querySelectorAll('.filter-tab').forEach(btn => {
+      btn.addEventListener('click', () => aplicarFiltro(btn.dataset.filter));
+    });
+
+    // ── Reseña ──────────────────────────────────────────────────────────────
+    let _resenaState = { codigo: null, clienteId: null, calificacion: 0 };
+
+    function abrirModalResena(codigo, nombre, clienteId) {
+      _resenaState = { codigo, clienteId, calificacion: 0 };
+      document.getElementById('resenaProductoNombre').textContent = nombre;
+      document.getElementById('resenaTitulo').value = '';
+      document.getElementById('resenaComentario').value = '';
+      document.getElementById('resenaEtiquetas').value = '';
+      setStars(0);
+      document.getElementById('resenaOverlay').classList.add('open');
+    }
+
+    function cerrarModalResena() {
+      document.getElementById('resenaOverlay').classList.remove('open');
+    }
+
+    function setStars(val) {
+      _resenaState.calificacion = val;
+      document.querySelectorAll('#starsInput button').forEach(btn => {
+        btn.classList.toggle('active', parseInt(btn.dataset.val) <= val);
+      });
+    }
+
+    document.querySelectorAll('#starsInput button').forEach(btn => {
+      btn.addEventListener('click', () => setStars(parseInt(btn.dataset.val)));
+      btn.addEventListener('mouseenter', () => {
+        document.querySelectorAll('#starsInput button').forEach(b => {
+          b.classList.toggle('active', parseInt(b.dataset.val) <= parseInt(btn.dataset.val));
+        });
+      });
+      btn.addEventListener('mouseleave', () => setStars(_resenaState.calificacion));
+    });
+
+    document.getElementById('resenaOverlay').addEventListener('click', function(e) {
+      if (e.target === this) cerrarModalResena();
+    });
+
+    async function enviarResena() {
+      if (!_resenaState.calificacion) return alert('Selecciona una calificación.');
+      const comentario = document.getElementById('resenaComentario').value.trim();
+      if (!comentario) return alert('Escribe un comentario.');
+
+      const btn = document.getElementById('btnEnviarResena');
+      btn.disabled = true;
+      btn.innerHTML = '<i class="ri-loader-4-line"></i> Enviando…';
+
+      const etiquetasRaw = document.getElementById('resenaEtiquetas').value.trim();
+      const etiquetas = etiquetasRaw ? etiquetasRaw.split(',').map(e => e.trim()).filter(Boolean) : [];
+
+      try {
+        await Resenas.crear({
+          codigoProducto: _resenaState.codigo,
+          clienteId:      parseInt(_resenaState.clienteId),
+          calificacion:   _resenaState.calificacion,
+          titulo:         document.getElementById('resenaTitulo').value.trim(),
+          comentario:     comentario,
+          etiquetas:      etiquetas
+        });
+
+        cerrarModalResena();
+        // Marcar el botón como reseñado sin recargar
+        document.querySelectorAll('.btn-resena').forEach(b => {
+          if (b.getAttribute('onclick') && b.getAttribute('onclick').includes(_resenaState.codigo)) {
+            b.classList.add('ya-reseno');
+            b.innerHTML = '<i class="ri-checkbox-circle-line"></i> Reseñada';
+            b.removeAttribute('onclick');
+          }
+        });
+      } catch(e) {
+        alert('Error al enviar la reseña: ' + (e.message || 'intenta de nuevo'));
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="ri-send-plane-line"></i> Enviar reseña';
+      }
+    }
+    // ────────────────────────────────────────────────────────────────────────
+
+    async function loadPedidos() {
+      const container = document.getElementById('pedidosContainer');
+      container.innerHTML = `<div class="pedidos-loading"><div class="spinner"></div><span>Cargando tus pedidos…</span></div>`;
+
+      const s = getSession();
+      if (!s || !s.cliente) {
+        container.innerHTML = `<div class="pedidos-empty">
+          <i class="ri-user-unfollow-line"></i>
+          <h3>Sesión no encontrada</h3>
+          <p>Por favor inicia sesión para ver tus pedidos.</p>
+          <a href="./login.html" class="btn-ir-tienda"><i class="ri-login-box-line"></i> Iniciar sesión</a>
+        </div>`;
+        return;
+      }
+
+      try {
+        const data = await fetch(window.location.origin + '/pedidos/cliente/' + s.cliente.cedula);
+        if (!data.ok) throw new Error('Error al obtener pedidos');
+        todosLosPedidos = await data.json();
+        aplicarFiltro(filtroActivo);
+      } catch (e) {
+        container.innerHTML = `<div class="pedidos-empty">
+          <i class="ri-wifi-off-line"></i>
+          <h3>Error de conexión</h3>
+          <p>${e.message}</p>
+        </div>`;
+      }
+    }
+
+    window.addEventListener('scroll', () => {
+      document.querySelector('.header').classList.toggle('scrolled', window.scrollY > 10);
+    });
+
+    loadPedidos();
+  </script>
+</body>
+</html>

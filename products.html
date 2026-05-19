@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NovaTech — Productos</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&family=Syne:wght@700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+
+  <div class="ambient ambient-1"></div>
+  <div class="ambient ambient-2"></div>
+
+  <!-- ── Header ── -->
+  <header class="header">
+    <div class="container navbar">
+
+      <div class="logo">
+        Nova<span>Tech</span>
+      </div>
+
+      <nav class="nav-menu">
+        <a href="./index.html">Inicio</a>
+        <a href="./products.html" class="active">Productos</a>
+        <a href="./categories.html">Categorías</a>
+        <a href="./resenas.html">Mis reseñas</a>
+        <a href="./pedidos.html">Mis pedidos</a>
+      </nav>
+
+      <div class="nav-actions" id="navActions"></div>
+    </div>
+  </header>
+
+  <!-- ── Products page ── -->
+  <section class="products-page">
+    <div class="container">
+
+      <div class="products-page-top">
+        <div>
+          <div class="label">Catálogo</div>
+          <h1>Todos los<br>productos</h1>
+        </div>
+        <div class="search-box">
+          <i class="ri-search-line"></i>
+          <input
+            type="text"
+            class="search-input"
+            placeholder="Buscar productos…"
+          >
+        </div>
+      </div>
+
+      <div class="products-filters" id="productsFilters">
+        <button class="filter-btn active" data-filter="all">Todo</button>
+      </div>
+
+      <div class="products-grid" id="productsContainer"></div>
+
+    </div>
+  </section>
+
+  <script src="./js/api.js"></script>
+  <script src="./js/app.js"></script>
+  <script>updateCartBadge();</script>
+  <script src="./js/navbar-auth.js"></script>
+</body>
+</html>

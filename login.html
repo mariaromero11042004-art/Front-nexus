@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NovaTech — Ingresar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&family=Syne:wght@700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body class="auth-body">
+
+  <div class="ambient ambient-1"></div>
+  <div class="ambient ambient-2"></div>
+
+  <a href="./index.html" class="auth-back">
+    <i class="ri-arrow-left-line"></i>
+    NovaTech
+  </a>
+
+  <div class="auth-wrapper">
+
+    <div class="auth-panel">
+      <div class="auth-panel-content">
+        <div class="auth-panel-logo">Nova<span>Tech</span></div>
+        <h2>Bienvenido<br>de vuelta.</h2>
+        <p>Accede a tu cuenta para ver tus pedidos, favoritos y más.</p>
+
+        <div class="auth-testimonial">
+          <div class="auth-testimonial-stars">
+            <i class="ri-star-fill"></i><i class="ri-star-fill"></i>
+            <i class="ri-star-fill"></i><i class="ri-star-fill"></i>
+            <i class="ri-star-fill"></i>
+          </div>
+          <p>"La mejor tienda de tecnología. Envío rápido y productos originales."</p>
+          <div class="auth-testimonial-user">
+            <div class="auth-avatar">JR</div>
+            <div>
+              <strong>Juan Ramírez</strong>
+              <small>Cliente desde 2024</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="auth-form-panel">
+      <div class="auth-form-inner">
+
+        <div class="auth-form-header">
+          <div class="label">Cuenta</div>
+          <h1>Ingresar</h1>
+          <p>¿No tienes cuenta? <a href="./register.html">Regístrate gratis</a></p>
+        </div>
+
+        <div class="auth-divider"><span>o ingresa con tu correo</span></div>
+
+        <div class="auth-fields">
+
+          <div class="field-group">
+            <label for="email">Correo electrónico</label>
+            <div class="field-input">
+              <i class="ri-mail-line"></i>
+              <input type="email" id="email" placeholder="tu@correo.com" autocomplete="email">
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="password">
+              Contraseña
+              <a href="#" class="field-link">¿Olvidaste tu contraseña?</a>
+            </label>
+            <div class="field-input">
+              <i class="ri-lock-line"></i>
+              <input type="password" id="password" placeholder="••••••••" autocomplete="current-password">
+              <button type="button" class="field-eye" id="togglePassword">
+                <i class="ri-eye-off-line"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="field-check">
+            <input type="checkbox" id="remember">
+            <label for="remember">Recordar mi sesión</label>
+          </div>
+
+          <button class="btn-auth" id="loginBtn">
+            <span>Ingresar a mi cuenta</span>
+            <i class="ri-arrow-right-line"></i>
+          </button>
+
+          <div class="auth-error" id="loginError" style="display:none;">
+            <i class="ri-error-warning-line"></i>
+            <span>Correo o contraseña incorrectos.</span>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+  <script src="./js/api.js"></script>
+  <script src="./js/auth.js"></script>
+</body>
+</html>

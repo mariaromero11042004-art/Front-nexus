@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NovaTech — Mis Reseñas</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&family=Syne:wght@700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet">
+  <link rel="stylesheet" href="./css/style.css">
+
+  <style>
+    .resenas-page { min-height: 100vh; padding: 120px 0 5rem; }
+
+    /* Hero */
+    .resenas-hero { margin-bottom: 2.5rem; }
+    .resenas-eyebrow {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      display: flex; align-items: center; gap: 0.6rem;
+      margin-bottom: 0.8rem;
+    }
+    .resenas-eyebrow::before {
+      content: ''; width: 20px; height: 1px;
+      background: var(--accent); opacity: 0.6;
+    }
+    .resenas-hero h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 800; letter-spacing: -0.03em;
+      line-height: 1.1; margin-bottom: 0.6rem;
+    }
+    .resenas-hero p { color: var(--text-2); font-size: 0.95rem; }
+
+    /* Contador */
+    .resenas-toolbar {
+      display: flex; align-items: center; gap: 1rem;
+      margin-bottom: 2rem; flex-wrap: wrap;
+    }
+    .resenas-count {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.7rem; color: var(--text-3);
+      padding: 0.3rem 0.8rem;
+      background: var(--glass);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+    }
+
+    /* Lista de pedidos */
+    .pedidos-resena-list { display: flex; flex-direction: column; gap: 1.5rem; }
+
+    .pedido-resena-card {
+      background: var(--glass);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .pedido-resena-head {
+      display: flex; align-items: center; gap: 1rem;
+      padding: 1.2rem 1.8rem;
+      border-bottom: 1px solid var(--border);
+      background: rgba(74,222,128,0.04);
+      flex-wrap: wrap;
+    }
+    .pedido-resena-id {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.78rem; font-weight: 700; color: var(--accent);
+    }
+    .pedido-resena-fecha {
+      font-size: 0.78rem; color: var(--text-3);
+      display: flex; align-items: center; gap: 0.3rem;
+    }
+    .badge-entregado {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      padding: 0.22rem 0.75rem; border-radius: 20px;
+      font-size: 0.72rem; font-weight: 600;
+      background: rgba(74,222,128,0.1); color: #4ade80;
+      border: 1px solid rgba(74,222,128,0.25);
+    }
+    .badge-entregado::before {
+      content: ''; width: 6px; height: 6px;
+      border-radius: 50%; background: #4ade80;
+    }
+    .pedido-resena-total {
+      margin-left: auto;
+      font-family: 'Syne', sans-serif;
+      font-size: 1rem; font-weight: 800; color: var(--text-1);
+    }
+    .pedido-resena-total span {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.72rem; font-weight: 400;
+      color: var(--text-3); margin-right: 0.3rem;
+    }
+
+    /* Productos dentro del pedido */
+    .productos-resena-list { padding: 0.8rem 1.8rem 1.4rem; }
+
+    .producto-resena-row {
+      display: flex; align-items: center;
+      gap: 1rem; padding: 1rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+    .producto-resena-row:last-child { border-bottom: none; }
+
+    .prod-icon {
+      width: 44px; height: 44px; border-radius: 10px;
+      background: var(--accent-dim);
+      display: grid; place-items: center;
+      flex-shrink: 0;
+    }
+    .prod-icon i { font-size: 1.2rem; color: var(--accent); }
+
+    .prod-info { flex: 1; min-width: 0; }
+    .prod-nombre {
+      font-size: 0.88rem; font-weight: 600;
+      color: var(--text-1); white-space: nowrap;
+      overflow: hidden; text-overflow: ellipsis;
+    }
+    .prod-meta {
+      font-size: 0.75rem; color: var(--text-3);
+      margin-top: 0.2rem;
+    }
+
+    /* Estrellas inline */
+    .stars-inline {
+      display: flex; gap: 0.25rem; flex-shrink: 0;
+    }
+    .stars-inline button {
+      font-size: 1.4rem; background: none; border: none;
+      cursor: pointer; color: rgba(255,255,255,0.15);
+      transition: color 0.15s, transform 0.12s;
+      line-height: 1; padding: 0;
+    }
+    .stars-inline button.lit { color: #fbbf24; }
+    .stars-inline button:hover { transform: scale(1.2); }
+
+    .btn-escribir {
+      flex-shrink: 0;
+      height: 36px; padding: 0 1rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.78rem; font-weight: 600;
+      border: 1px solid rgba(0,229,255,0.3);
+      background: var(--accent-dim); color: var(--accent);
+      cursor: pointer;
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      transition: var(--t);
+    }
+    .btn-escribir:hover { background: rgba(0,229,255,0.18); box-shadow: 0 0 16px rgba(0,229,255,0.2); }
+    .btn-escribir.done {
+      border-color: rgba(74,222,128,0.35);
+      background: rgba(74,222,128,0.08);
+      color: #4ade80; cursor: default; pointer-events: none;
+    }
+
+    /* Panel de formulario colapsable */
+    .resena-form-panel {
+      display: none;
+      background: var(--bg-2);
+      border-top: 1px solid var(--border);
+      padding: 1.4rem 1.8rem;
+    }
+    .resena-form-panel.open { display: block; }
+
+    .resena-form-titulo {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.6rem; letter-spacing: 0.18em;
+      text-transform: uppercase; color: var(--accent);
+      margin-bottom: 1rem;
+      display: flex; align-items: center; gap: 0.5rem;
+    }
+    .resena-form-titulo i { font-size: 0.85rem; }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; margin-bottom: 0.8rem; }
+    @media(max-width: 560px) { .form-row { grid-template-columns: 1fr; } }
+
+    .rf-group { display: flex; flex-direction: column; gap: 0.35rem; }
+    .rf-group label { font-size: 0.75rem; color: var(--text-3); }
+    .rf-group input,
+    .rf-group textarea {
+      background: var(--glass);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      color: var(--text-1); font-family: inherit;
+      font-size: 0.85rem; padding: 0.55rem 0.85rem;
+      outline: none; transition: border-color 0.2s;
+      box-sizing: border-box; width: 100%;
+    }
+    .rf-group input:focus,
+    .rf-group textarea:focus { border-color: var(--accent); }
+    .rf-group textarea { resize: vertical; min-height: 80px; }
+
+    .rf-stars-label { font-size: 0.75rem; color: var(--text-3); margin-bottom: 0.35rem; }
+    .rf-stars {
+      display: flex; gap: 0.3rem; margin-bottom: 0.8rem;
+    }
+    .rf-stars button {
+      font-size: 1.7rem; background: none; border: none;
+      cursor: pointer; color: rgba(255,255,255,0.15);
+      transition: color 0.12s, transform 0.12s; line-height: 1; padding: 0;
+    }
+    .rf-stars button.lit { color: #fbbf24; }
+    .rf-stars button:hover { transform: scale(1.15); }
+
+    .rf-actions { display: flex; gap: 0.7rem; margin-top: 1rem; }
+    .btn-cancelar-rf {
+      flex: 1; height: 40px; border-radius: var(--radius-sm);
+      background: var(--glass); border: 1px solid var(--border);
+      color: var(--text-2); font-weight: 600; font-size: 0.83rem;
+      cursor: pointer; transition: var(--t);
+    }
+    .btn-cancelar-rf:hover { background: var(--glass-hover); }
+    .btn-enviar-rf {
+      flex: 2; height: 40px; border-radius: var(--radius-sm);
+      background: var(--accent); border: none;
+      color: var(--bg); font-weight: 700; font-size: 0.83rem;
+      cursor: pointer; transition: var(--t);
+      display: flex; align-items: center; justify-content: center; gap: 0.4rem;
+    }
+    .btn-enviar-rf:hover { box-shadow: var(--accent-glow); }
+    .btn-enviar-rf:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    /* Empty / Loading */
+    .resenas-empty {
+      text-align: center; padding: 5rem 2rem; color: var(--text-3);
+    }
+    .resenas-empty i { font-size: 3rem; display: block; margin-bottom: 1rem; opacity: 0.4; }
+    .resenas-empty h3 {
+      font-family: 'Syne', sans-serif; font-size: 1.3rem;
+      font-weight: 700; color: var(--text-2); margin-bottom: 0.5rem;
+    }
+    .resenas-empty p { font-size: 0.875rem; margin-bottom: 1.5rem; }
+    .btn-ver-pedidos {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      height: 44px; padding: 0 1.5rem;
+      background: var(--accent); color: var(--bg);
+      border-radius: var(--radius-sm); font-weight: 700;
+      font-size: 0.875rem; text-decoration: none; transition: var(--t);
+    }
+    .btn-ver-pedidos:hover { box-shadow: var(--accent-glow); transform: translateY(-2px); }
+
+    .resenas-loading {
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      padding: 5rem 2rem; gap: 1rem; color: var(--text-3);
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .spinner {
+      width: 36px; height: 36px;
+      border: 2px solid var(--border);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="ambient ambient-1"></div>
+  <div class="ambient ambient-2"></div>
+
+  <header class="header">
+    <div class="container navbar">
+      <div class="logo">Nova<span>Tech</span></div>
+      <nav class="nav-menu">
+        <a href="./index.html">Inicio</a>
+        <a href="./products.html">Productos</a>
+        <a href="./categories.html">Categorías</a>
+        <a href="./pedidos.html">Mis pedidos</a>
+      </nav>
+      <div class="nav-actions" id="navActions"></div>
+    </div>
+  </header>
+
+  <section class="resenas-page">
+    <div class="container">
+
+      <div class="resenas-hero">
+        <div class="resenas-eyebrow"><i class="ri-star-line"></i> Mi cuenta</div>
+        <h1>Mis reseñas</h1>
+        <p>Califica los productos de tus pedidos entregados y ayuda a otros compradores.</p>
+      </div>
+
+      <div class="resenas-toolbar">
+        <span class="resenas-count" id="resenasCount">Cargando…</span>
+      </div>
+
+      <div id="resenasContainer">
+        <div class="resenas-loading">
+          <div class="spinner"></div>
+          <span>Buscando tus pedidos entregados…</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <script src="./js/api.js"></script>
+  <script src="./js/app.js"></script>
+  <script src="./js/navbar-auth.js"></script>
+  <script>
+    // ── Auth guard ───────────────────────────────────────────────────────────
+    const session = getSession();
+    if (!session) window.location.href = './login.html';
+    const _rol = session?.usuario?.rol;
+    if (_rol === 'admin' || _rol === 'administrador') window.location.href = './admin.html';
+
+    const clienteId = session?.cliente?.cedula;
+
+    // ── Helpers ──────────────────────────────────────────────────────────────
+    function money(v) { return v != null ? '$' + Number(v).toLocaleString('es-CO') : '—'; }
+    function fmt(d)   { return d ? new Date(d).toLocaleDateString('es-CO', { day:'2-digit', month:'short', year:'numeric' }) : '—'; }
+
+    // ── Estado de formularios abiertos ───────────────────────────────────────
+    // key = "pedidoId_codigoProducto"
+    const formState = {};
+
+    // ── Render ───────────────────────────────────────────────────────────────
+    function renderPedido(p) {
+      const productos = (p.productos || []);
+      if (!productos.length) return '';
+
+      const productosHtml = productos.map(prod => {
+        const key = `${p.id_pedido}_${prod.codigo}`;
+        const st  = formState[key] || { cal: 0, enviada: false };
+
+        return `
+          <div class="producto-resena-row" id="row_${key}">
+            <div class="prod-icon"><i class="ri-box-3-line"></i></div>
+
+            <div class="prod-info">
+              <div class="prod-nombre">${prod.nombre}</div>
+              <div class="prod-meta">${prod.cantidad} × ${money(prod.precio_unitario)}</div>
+            </div>
+
+            <div class="stars-inline" id="stars_${key}">
+              ${[1,2,3,4,5].map(n =>
+                `<button type="button" data-key="${key}" data-val="${n}"
+                   class="${n <= st.cal ? 'lit' : ''}"
+                   ${st.enviada ? 'disabled style="pointer-events:none"' : ''}
+                 >★</button>`
+              ).join('')}
+            </div>
+
+            <button class="btn-escribir ${st.enviada ? 'done' : ''}"
+              id="btn_${key}"
+              onclick="toggleForm('${key}','${prod.codigo}','${prod.nombre.replace(/'/g,"\\'")}',${p.id_pedido})"
+              ${st.enviada ? 'disabled' : ''}
+            >
+              <i class="ri-${st.enviada ? 'checkbox-circle' : 'edit'}-line"></i>
+              ${st.enviada ? 'Enviada' : 'Escribir'}
+            </button>
+          </div>
+
+          <div class="resena-form-panel" id="panel_${key}">
+            <div class="resena-form-titulo"><i class="ri-star-smile-line"></i> Reseña para: ${prod.nombre}</div>
+
+            <div class="rf-stars-label">Calificación *</div>
+            <div class="rf-stars" id="rfstars_${key}">
+              ${[1,2,3,4,5].map(n =>
+                `<button type="button" data-key="${key}" data-rfval="${n}" class="${n <= st.cal ? 'lit' : ''}">★</button>`
+              ).join('')}
+            </div>
+
+            <div class="form-row">
+              <div class="rf-group">
+                <label>Título (opcional)</label>
+                <input type="text" id="titulo_${key}" placeholder="Resumen de tu experiencia">
+              </div>
+              <div class="rf-group">
+                <label>Etiquetas (separadas por coma)</label>
+                <input type="text" id="etiquetas_${key}" placeholder="batería, diseño, rapidez">
+              </div>
+            </div>
+            <div class="rf-group" style="margin-bottom:0">
+              <label>Comentario *</label>
+              <textarea id="comentario_${key}" placeholder="Cuéntanos qué te pareció el producto…"></textarea>
+            </div>
+
+            <div class="rf-actions">
+              <button class="btn-cancelar-rf" onclick="toggleForm('${key}')">Cancelar</button>
+              <button class="btn-enviar-rf" id="enviar_${key}"
+                onclick="enviarResena('${key}','${prod.codigo}',${p.cedula_cliente || clienteId})">
+                <i class="ri-send-plane-line"></i> Publicar reseña
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      return `
+        <div class="pedido-resena-card">
+          <div class="pedido-resena-head">
+            <span class="pedido-resena-id">Pedido #${p.id_pedido}</span>
+            <span class="pedido-resena-fecha"><i class="ri-calendar-line"></i> ${fmt(p.fecha_pedido)}</span>
+            <span class="badge-entregado">${p.estado_pedido.charAt(0).toUpperCase() + p.estado_pedido.slice(1)}</span>
+            <span class="pedido-resena-total"><span>Total</span>${money(p.total)}</span>
+          </div>
+          <div class="productos-resena-list">
+            ${productosHtml}
+          </div>
+        </div>
+      `;
+    }
+
+    // ── Toggle formulario ────────────────────────────────────────────────────
+    function toggleForm(key) {
+      const panel = document.getElementById(`panel_${key}`);
+      if (!panel) return;
+      const isOpen = panel.classList.contains('open');
+      // Cerrar todos los paneles abiertos primero
+      document.querySelectorAll('.resena-form-panel.open').forEach(p => p.classList.remove('open'));
+      if (!isOpen) panel.classList.add('open');
+    }
+
+    // ── Estrellas inline (preview rápido) ────────────────────────────────────
+    document.addEventListener('click', e => {
+      // Estrellas del row
+      const btn = e.target.closest('[data-key][data-val]');
+      if (btn && !btn.closest('.rf-stars') && !btn.closest('.resena-form-panel')) {
+        const key = btn.dataset.key;
+        const val = parseInt(btn.dataset.val);
+        setStarsInline(key, val);
+        // Sincronizar con las del formulario
+        setStarsForm(key, val);
+        // Abrir el panel si no está abierto
+        const panel = document.getElementById(`panel_${key}`);
+        if (panel && !panel.classList.contains('open')) {
+          document.querySelectorAll('.resena-form-panel.open').forEach(p => p.classList.remove('open'));
+          panel.classList.add('open');
+        }
+      }
+
+      // Estrellas del formulario
+      const rfBtn = e.target.closest('[data-key][data-rfval]');
+      if (rfBtn) {
+        const key = rfBtn.dataset.key;
+        const val = parseInt(rfBtn.dataset.rfval);
+        setStarsForm(key, val);
+        setStarsInline(key, val);
+      }
+    });
+
+    function setStarsInline(key, val) {
+      if (!formState[key]) formState[key] = { cal: 0, enviada: false };
+      formState[key].cal = val;
+      document.querySelectorAll(`#stars_${key} button`).forEach(b => {
+        b.classList.toggle('lit', parseInt(b.dataset.val) <= val);
+      });
+    }
+    function setStarsForm(key, val) {
+      if (!formState[key]) formState[key] = { cal: 0, enviada: false };
+      formState[key].cal = val;
+      document.querySelectorAll(`#rfstars_${key} button`).forEach(b => {
+        b.classList.toggle('lit', parseInt(b.dataset.rfval) <= val);
+      });
+    }
+
+    // ── Enviar reseña ────────────────────────────────────────────────────────
+    async function enviarResena(key, codigoProducto, cliId) {
+      // Leer calificación directamente del DOM (fuente de verdad)
+      let cal = 0;
+      document.querySelectorAll(`#rfstars_${key} button`).forEach(b => {
+        if (b.classList.contains('lit')) cal = parseInt(b.dataset.rfval);
+      });
+      if (!cal) return alert('Selecciona una calificación con las estrellas.');
+
+      const comentario = document.getElementById(`comentario_${key}`).value.trim();
+      if (!comentario) return alert('Escribe un comentario antes de publicar.');
+
+      const btn = document.getElementById(`enviar_${key}`);
+      btn.disabled = true;
+      btn.innerHTML = '<i class="ri-loader-4-line"></i> Publicando…';
+
+      const etiqRaw = document.getElementById(`etiquetas_${key}`).value.trim();
+      const etiquetas = etiqRaw ? etiqRaw.split(',').map(e => e.trim()).filter(Boolean) : [];
+
+      try {
+        await Resenas.crear({
+          codigoProducto: codigoProducto,
+          clienteId:      parseInt(cliId) || cliId,
+          calificacion:   cal,
+          titulo:         document.getElementById(`titulo_${key}`).value.trim(),
+          comentario:     comentario,
+          etiquetas:      etiquetas
+        });
+
+        // Marcar como enviada
+        formState[key].enviada = true;
+        document.getElementById(`panel_${key}`).classList.remove('open');
+
+        const btnEscribir = document.getElementById(`btn_${key}`);
+        btnEscribir.className = 'btn-escribir done';
+        btnEscribir.disabled  = true;
+        btnEscribir.innerHTML = '<i class="ri-checkbox-circle-line"></i> Enviada';
+
+        // Bloquear estrellas inline
+        document.querySelectorAll(`#stars_${key} button`).forEach(b => {
+          b.disabled = true; b.style.pointerEvents = 'none';
+        });
+
+      } catch(err) {
+        if (err.status === 409) {
+          // Ya existe la reseña — marcar como enviada sin error
+          document.getElementById(`panel_${key}`).classList.remove('open');
+          const btnEscribir = document.getElementById(`btn_${key}`);
+          btnEscribir.className = 'btn-escribir done';
+          btnEscribir.disabled  = true;
+          btnEscribir.innerHTML = '<i class="ri-checkbox-circle-line"></i> Enviada';
+        } else {
+          alert('Error al publicar la reseña: ' + (err.message || 'intenta de nuevo'));
+          btn.disabled = false;
+          btn.innerHTML = '<i class="ri-send-plane-line"></i> Publicar reseña';
+        }
+      }
+    }
+
+    // ── Cargar pedidos entregados ─────────────────────────────────────────────
+    async function loadPedidosEntregados() {
+      const container = document.getElementById('resenasContainer');
+      const count     = document.getElementById('resenasCount');
+
+      if (!clienteId) {
+        container.innerHTML = `<div class="resenas-empty">
+          <i class="ri-user-unfollow-line"></i>
+          <h3>Sesión no encontrada</h3>
+          <p>Por favor inicia sesión para ver tus reseñas.</p>
+          <a href="./login.html" class="btn-ver-pedidos"><i class="ri-login-box-line"></i> Iniciar sesión</a>
+        </div>`;
+        return;
+      }
+
+      try {
+        console.log('[Reseñas] clienteId =', clienteId);
+        const todos = await apiFetch('/pedidos/cliente/' + clienteId);
+        console.log('[Reseñas] pedidos recibidos:', todos.length, todos.map(p => ({id: p.id_pedido, estado: p.estado_pedido, prods: p.productos?.length})));
+        const ESTADOS_RESENABLES = ['entregado', 'enviado', 'completado'];
+        // Normalizar estado a minúsculas para evitar problemas de capitalización
+        const entregados = todos.filter(p => {
+          const estado = (p.estado_pedido || '').toLowerCase().trim();
+          return ESTADOS_RESENABLES.includes(estado) && p.productos && p.productos.length;
+        });
+        console.log('[Reseñas] pedidos reseñables:', entregados.length);
+
+        if (!entregados.length) {
+          count.textContent = '0 pedidos entregados';
+          container.innerHTML = `<div class="resenas-empty">
+            <i class="ri-star-line"></i>
+            <h3>Aún no tienes pedidos para reseñar</h3>
+            <p>Solo puedes reseñar pedidos con estado <strong>enviado</strong> o <strong>entregado</strong>.</p>
+            <a href="./pedidos.html" class="btn-ver-pedidos"><i class="ri-shopping-bag-3-line"></i> Ver mis pedidos</a>
+          </div>`;
+          return;
+        }
+
+        // Verificar cuáles productos ya tienen reseña de este cliente
+        const checkPromises = [];
+        entregados.forEach(p => {
+          (p.productos || []).forEach(prod => {
+            const key = `${p.id_pedido}_${prod.codigo}`;
+            checkPromises.push(
+              apiFetch(`/mongo/resenas/check/${prod.codigo}/${clienteId}`)
+                .then(r => { formState[key] = { cal: 0, enviada: r.ya_reseno === true }; })
+                .catch(() => { formState[key] = { cal: 0, enviada: false }; })
+            );
+          });
+        });
+        await Promise.all(checkPromises);
+
+        const total = entregados.reduce((a, p) => a + (p.productos?.length || 0), 0);
+        const pendientes = Object.values(formState).filter(s => !s.enviada).length;
+        count.textContent = `${entregados.length} pedido${entregados.length !== 1 ? 's' : ''} · ${pendientes} pendiente${pendientes !== 1 ? 's' : ''} de reseña`;
+
+        container.innerHTML = `<div class="pedidos-resena-list">${entregados.map(renderPedido).join('')}</div>`;
+
+      } catch(e) {
+        container.innerHTML = `<div class="resenas-empty">
+          <i class="ri-wifi-off-line"></i>
+          <h3>Error de conexión</h3>
+          <p>${e.message}</p>
+        </div>`;
+      }
+    }
+
+    window.addEventListener('scroll', () => {
+      document.querySelector('.header').classList.toggle('scrolled', window.scrollY > 10);
+    });
+
+    loadPedidosEntregados();
+  </script>
+</body>
+</html>

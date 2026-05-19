@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NovaTech — Mi perfil</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&family=Syne:wght@700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet">
+  <link rel="stylesheet" href="./css/style.css">
+  <style>
+    /* ── Page layout ── */
+    .profile-page { padding-top: 8rem; padding-bottom: 6rem; }
+
+    .profile-header {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      margin-bottom: 3rem;
+    }
+    .profile-avatar-lg {
+      width: 80px; height: 80px;
+      border-radius: 50%;
+      background: var(--accent-dim);
+      border: 2px solid rgba(0,229,255,0.3);
+      display: grid;
+      place-items: center;
+      font-family: 'Syne', sans-serif;
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+    .profile-header-info h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: 2rem;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+    .profile-header-info p { color: var(--text-2); font-size: 0.9rem; margin-top: 0.3rem; }
+
+    /* ── Cards grid ── */
+    .profile-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+    @media(max-width: 700px) { .profile-grid { grid-template-columns: 1fr; } }
+
+    .profile-card {
+      background: var(--glass);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 2rem;
+      transition: border-color var(--t);
+    }
+    .profile-card.editing { border-color: rgba(0,229,255,0.3); }
+
+    .profile-card-title {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .profile-card-title::before {
+      content: '';
+      width: 16px; height: 1px;
+      background: var(--accent);
+      opacity: 0.6;
+    }
+
+    /* ── View mode field ── */
+    .profile-field { margin-bottom: 1.2rem; }
+    .profile-field:last-child { margin-bottom: 0; }
+    .profile-field label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--text-3);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.35rem;
+    }
+    .profile-field .field-val {
+      font-size: 0.95rem;
+      color: var(--text-1);
+      font-weight: 500;
+    }
+    .profile-field .field-val.empty { color: var(--text-3); font-style: italic; font-weight: 400; }
+
+    /* ── Edit mode input ── */
+    .profile-input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .profile-input-wrap > i {
+      position: absolute;
+      left: 0.85rem;
+      color: var(--text-3);
+      font-size: 0.95rem;
+      pointer-events: none;
+      transition: color var(--t);
+    }
+    .profile-input {
+      width: 100%;
+      height: 46px;
+      padding: 0 1rem 0 2.6rem;
+      border-radius: var(--radius-sm);
+      background: var(--bg-2);
+      border: 1px solid var(--border-light);
+      color: var(--text-1);
+      font-size: 0.9rem;
+      font-family: 'DM Sans', sans-serif;
+      transition: var(--t);
+    }
+    .profile-input:focus {
+      outline: none;
+      border-color: rgba(0,229,255,0.4);
+      background: var(--bg-3);
+      box-shadow: 0 0 0 3px rgba(0,229,255,0.07);
+    }
+    .profile-input:focus ~ i { color: var(--accent); }
+    .profile-input-wrap:focus-within > i { color: var(--accent); }
+    .profile-input.invalid { border-color: rgba(239,68,68,0.55) !important; }
+    .profile-field-error {
+      font-size: 0.73rem;
+      color: #ef4444;
+      margin-top: 0.3rem;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    /* ── Card footer buttons ── */
+    .profile-card-footer {
+      display: flex;
+      gap: 0.7rem;
+      margin-top: 1.5rem;
+      padding-top: 1.2rem;
+      border-top: 1px solid var(--border);
+    }
+    .btn-edit {
+      flex: 1;
+      height: 42px;
+      border-radius: var(--radius-sm);
+      background: var(--glass);
+      border: 1px solid var(--border-light);
+      color: var(--text-1);
+      font-size: 0.82rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      transition: var(--t);
+      cursor: pointer;
+    }
+    .btn-edit:hover { background: var(--glass-hover); border-color: rgba(255,255,255,0.2); }
+    .btn-save {
+      flex: 1;
+      height: 42px;
+      border-radius: var(--radius-sm);
+      background: var(--accent);
+      border: none;
+      color: var(--bg);
+      font-size: 0.82rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      transition: var(--t);
+      cursor: pointer;
+    }
+    .btn-save:hover { transform: translateY(-2px); box-shadow: var(--accent-glow); }
+    .btn-cancel {
+      height: 42px;
+      padding: 0 1rem;
+      border-radius: var(--radius-sm);
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-2);
+      font-size: 0.82rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      transition: var(--t);
+      cursor: pointer;
+    }
+    .btn-cancel:hover { border-color: var(--border-light); color: var(--text-1); }
+
+    /* ── Toast notification ── */
+    .profile-toast {
+      position: fixed;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--bg-3);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      padding: 0.8rem 1.4rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      transition: opacity 0.3s, transform 0.3s;
+      pointer-events: none;
+      z-index: 9999;
+    }
+    .profile-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .profile-toast.success { border-color: rgba(0,229,255,0.35); color: var(--accent); }
+    .profile-toast.error   { border-color: rgba(239,68,68,0.35); color: #ef4444; }
+
+    /* ── Bottom actions ── */
+    .profile-actions {
+      display: flex;
+      gap: 1rem;
+      margin-top: 2.5rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .btn-logout {
+      height: 48px;
+      padding: 0 1.8rem;
+      border-radius: var(--radius-sm);
+      background: rgba(239,68,68,0.08);
+      border: 1px solid rgba(239,68,68,0.25);
+      color: #ef4444;
+      font-size: 0.88rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: var(--t);
+      cursor: pointer;
+    }
+    .btn-logout:hover { background: rgba(239,68,68,0.15); border-color: rgba(239,68,68,0.45); }
+    .btn-delete {
+      height: 48px;
+      padding: 0 1.8rem;
+      border-radius: var(--radius-sm);
+      background: transparent;
+      border: 1px solid rgba(239,68,68,0.2);
+      color: var(--text-3);
+      font-size: 0.88rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: var(--t);
+      cursor: pointer;
+    }
+    .btn-delete:hover { border-color: rgba(239,68,68,0.5); color: #ef4444; background: rgba(239,68,68,0.05); }
+
+    /* ── Confirm delete modal ── */
+    .confirm-overlay {
+      position: fixed; inset: 0;
+      background: rgba(5,8,18,0.8);
+      backdrop-filter: blur(8px);
+      display: flex; align-items: center; justify-content: center;
+      z-index: 5000;
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.25s;
+    }
+    .confirm-overlay.open { opacity: 1; pointer-events: all; }
+    .confirm-box {
+      background: var(--bg-2);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 2.5rem 2rem;
+      max-width: 400px;
+      width: 90%;
+      text-align: center;
+    }
+    .confirm-box i { font-size: 2.5rem; color: #ef4444; margin-bottom: 1rem; display: block; }
+    .confirm-box h3 { font-family: 'Syne', sans-serif; font-size: 1.3rem; font-weight: 800; margin-bottom: 0.6rem; }
+    .confirm-box p { color: var(--text-2); font-size: 0.88rem; line-height: 1.6; margin-bottom: 1.8rem; }
+    .confirm-btns { display: flex; gap: 0.8rem; justify-content: center; }
+
+    /* ── Mobile responsive ── */
+    @media(max-width: 600px) {
+      .profile-page { padding-top: 6rem; padding-bottom: 4rem; }
+
+      .profile-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+        margin-bottom: 2rem;
+      }
+      .profile-header-info h1 { font-size: 1.6rem; }
+
+      .profile-card { padding: 1.4rem; }
+
+      .profile-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .profile-actions > * {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .profile-toast {
+        width: calc(100% - 2rem);
+        left: 1rem;
+        right: 1rem;
+        transform: translateY(20px);
+        max-width: none;
+      }
+      .profile-toast.show { transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="ambient ambient-1"></div>
+  <div class="ambient ambient-2"></div>
+
+  <header class="header">
+    <div class="container navbar">
+      <div class="logo">Nova<span>Tech</span></div>
+      <nav class="nav-menu">
+        <a href="./index.html">Inicio</a>
+        <a href="./products.html">Productos</a>
+        <a href="./categories.html">Categorías</a>
+        <a href="./resenas.html">Mis reseñas</a>
+        <a href="./pedidos.html">Mis pedidos</a>
+      </nav>
+      <div class="nav-actions" id="navActions"></div>
+    </div>
+  </header>
+
+  <section class="profile-page">
+    <div class="container">
+
+      <!-- Header -->
+      <div class="profile-header">
+        <div class="profile-avatar-lg" id="profileAvatarLg">?</div>
+        <div class="profile-header-info">
+          <h1 id="profileName">—</h1>
+          <p id="profileEmail">—</p>
+        </div>
+      </div>
+
+      <div class="profile-grid">
+
+        <!-- Card 1: Información personal -->
+        <div class="profile-card" id="card-personal">
+          <div class="profile-card-title"><i class="ri-user-line"></i> Información personal</div>
+
+          <!-- VIEW MODE -->
+          <div id="view-personal">
+            <div class="profile-field">
+              <label>Cédula</label>
+              <div class="field-val" id="v-cedula" style="display:flex;align-items:center;gap:.5rem;">
+                —
+                <span style="font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:.1em;background:var(--accent-dim);color:var(--accent);border:1px solid rgba(0,229,255,0.2);padding:.1rem .5rem;border-radius:20px;">NO EDITABLE</span>
+              </div>
+            </div>
+            <div class="profile-field">
+              <label>Nombre completo</label>
+              <div class="field-val" id="v-name">—</div>
+            </div>
+            <div class="profile-field">
+              <label>Correo electrónico</label>
+              <div class="field-val" id="v-email">—</div>
+            </div>
+            <div class="profile-field">
+              <label>Teléfono</label>
+              <div class="field-val" id="v-phone">—</div>
+            </div>
+          </div>
+
+          <!-- EDIT MODE (hidden by default) -->
+          <div id="edit-personal" style="display:none">
+            <div class="profile-field">
+              <label>Nombre completo</label>
+              <div class="profile-input-wrap">
+                <i class="ri-user-line"></i>
+                <input class="profile-input" id="e-name" type="text" placeholder="Tu nombre completo">
+              </div>
+            </div>
+            <div class="profile-field">
+              <label>Correo electrónico</label>
+              <div class="profile-input-wrap">
+                <i class="ri-mail-line"></i>
+                <input class="profile-input" id="e-email" type="email" placeholder="tu@correo.com">
+              </div>
+            </div>
+            <div class="profile-field">
+              <label>Teléfono</label>
+              <div class="profile-input-wrap">
+                <i class="ri-phone-line"></i>
+                <input class="profile-input" id="e-phone" type="tel" placeholder="300 123 4567">
+              </div>
+            </div>
+          </div>
+
+          <div class="profile-card-footer">
+            <button class="btn-edit" id="btn-edit-personal" onclick="startEdit('personal')">
+              <i class="ri-pencil-line"></i> Editar
+            </button>
+            <button class="btn-save" id="btn-save-personal" style="display:none" onclick="saveEdit('personal')">
+              <i class="ri-save-line"></i> Guardar
+            </button>
+            <button class="btn-cancel" id="btn-cancel-personal" style="display:none" onclick="cancelEdit('personal')">
+              Cancelar
+            </button>
+          </div>
+        </div>
+
+        <!-- Card 2: Dirección de envío (solo clientes) -->
+        <div class="profile-card" id="card-address">
+          <div class="profile-card-title"><i class="ri-map-pin-line"></i> Dirección de envío</div>
+
+          <!-- VIEW MODE -->
+          <div id="view-address">
+            <div class="profile-field">
+              <label>Ciudad</label>
+              <div class="field-val" id="v-city">—</div>
+            </div>
+            <div class="profile-field">
+              <label>Dirección</label>
+              <div class="field-val" id="v-address">—</div>
+            </div>
+          </div>
+
+          <!-- EDIT MODE -->
+          <div id="edit-address" style="display:none">
+            <div class="profile-field">
+              <label>Ciudad</label>
+              <div class="profile-input-wrap">
+                <i class="ri-map-pin-line"></i>
+                <input class="profile-input" id="e-city" type="text" placeholder="Bogotá">
+              </div>
+            </div>
+            <div class="profile-field">
+              <label>Dirección</label>
+              <div class="profile-input-wrap">
+                <i class="ri-home-line"></i>
+                <input class="profile-input" id="e-address" type="text" placeholder="Cra 7 # 32-16">
+              </div>
+            </div>
+          </div>
+
+          <div class="profile-card-footer">
+            <button class="btn-edit" id="btn-edit-address" onclick="startEdit('address')">
+              <i class="ri-pencil-line"></i> Editar
+            </button>
+            <button class="btn-save" id="btn-save-address" style="display:none" onclick="saveEdit('address')">
+              <i class="ri-save-line"></i> Guardar
+            </button>
+            <button class="btn-cancel" id="btn-cancel-address" style="display:none" onclick="cancelEdit('address')">
+              Cancelar
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Bottom actions -->
+      <div class="profile-actions">
+        <a href="./index.html" class="btn-secondary" style="height:48px;padding:0 1.8rem;display:inline-flex;align-items:center;gap:.5rem;">
+          <i class="ri-arrow-left-line"></i> Volver al inicio
+        </a>
+        <button class="btn-delete" id="deleteBtn">
+          <i class="ri-delete-bin-line"></i> Eliminar cuenta
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Confirm delete modal -->
+  <div class="confirm-overlay" id="confirmOverlay">
+    <div class="confirm-box">
+      <i class="ri-error-warning-line"></i>
+      <h3>¿Eliminar cuenta?</h3>
+      <p>Esta acción es irreversible. Se borrarán todos tus datos y no podrás recuperarlos.</p>
+      <div class="confirm-btns">
+        <button class="btn-cancel" onclick="closeConfirm()" style="flex:1;height:46px;">
+          Cancelar
+        </button>
+        <button class="btn-logout" onclick="confirmDelete()" style="flex:1;height:46px;">
+          <i class="ri-delete-bin-line"></i> Sí, eliminar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="profile-toast" id="profileToast"></div>
+
+  <script src="./js/api.js"></script>
+  <script src="./js/app.js"></script>
+  <script src="./js/navbar-auth.js"></script>
+  <script>
+    // ── Guard: redirect if not logged in ──
+    let user = JSON.parse(localStorage.getItem('nt_user') || 'null');
+    if (!user) { window.location.href = './login.html'; }
+
+    // ── Helpers ──
+    function isValidEmail(e) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e); }
+    function isValidPhone(p) { return /^[0-9\s\+\-\(\)]{7,15}$/.test(p); }
+    function isOnlyLetters(s) { return /^[A-Za-záéíóúÁÉÍÓÚñÑüÜ\s\-']+$/.test(s); }
+
+    function enforceNumericPhone(el) {
+      el.addEventListener('keypress', e => {
+        if (!/[0-9\s\+\-\(\)]/.test(e.key) && !e.ctrlKey && !e.metaKey) e.preventDefault();
+      });
+      el.addEventListener('input', () => {
+        const c = el.value.replace(/[^0-9\s\+\-\(\)]/g, '');
+        if (c !== el.value) el.value = c;
+      });
+    }
+    function enforceLettersOnly(el) {
+      if (!el) return;
+      el.addEventListener('keypress', e => {
+        if (!/[A-Za-záéíóúÁÉÍÓÚñÑüÜ\s\-']/.test(e.key) && !e.ctrlKey && !e.metaKey) e.preventDefault();
+      });
+    }
+
+    enforceNumericPhone(document.getElementById('e-phone'));
+    enforceLettersOnly(document.getElementById('e-name'));
+    enforceLettersOnly(document.getElementById('e-city'));
+
+    function showInputError(inputEl, msg) {
+      clearInputError(inputEl);
+      inputEl.classList.add('invalid');
+      const err = document.createElement('div');
+      err.className = 'profile-field-error';
+      err.innerHTML = '<i class="ri-error-warning-line"></i>' + msg;
+      inputEl.closest('.profile-field')?.appendChild(err);
+    }
+    function clearInputError(inputEl) {
+      inputEl.classList.remove('invalid');
+      inputEl.closest('.profile-field')?.querySelector('.profile-field-error')?.remove();
+    }
+
+    function showToast(msg, type) {
+      const t = document.getElementById('profileToast');
+      t.className = 'profile-toast ' + type;
+      t.innerHTML = (type === 'success' ? '<i class="ri-checkbox-circle-line"></i>' : '<i class="ri-error-warning-line"></i>') + msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2800);
+    }
+
+    // ── Render view mode ──
+    function renderProfile() {
+      const initials = (user.name || '?').split(' ').map(w => w[0]).join('').toUpperCase().slice(0,2);
+      document.getElementById('profileAvatarLg').textContent = initials;
+      document.getElementById('profileName').textContent     = user.name  || '—';
+      document.getElementById('profileEmail').textContent    = user.email || '—';
+
+      const val = (v, el) => {
+        const el_ = document.getElementById(el);
+        if (!el_) return;
+        if (v) { el_.textContent = v; el_.classList.remove('empty'); }
+        else   { el_.textContent = 'Sin registrar'; el_.classList.add('empty'); }
+      };
+
+      // Cédula: solo mostrar, no editar
+      const cedulaEl = document.getElementById('v-cedula');
+      if (cedulaEl) {
+        const cedula = user.cedula || null;
+        cedulaEl.innerHTML = cedula
+          ? cedula + ' <span style="font-family:\'Space Mono\',monospace;font-size:.6rem;letter-spacing:.1em;background:var(--accent-dim);color:var(--accent);border:1px solid rgba(0,229,255,0.2);padding:.1rem .5rem;border-radius:20px;">NO EDITABLE</span>'
+          : 'Sin registrar <span style="font-family:\'Space Mono\',monospace;font-size:.6rem;letter-spacing:.1em;background:var(--accent-dim);color:var(--accent);border:1px solid rgba(0,229,255,0.2);padding:.1rem .5rem;border-radius:20px;">NO EDITABLE</span>';
+      }
+
+      val(user.name,    'v-name');
+      val(user.email,   'v-email');
+      val(user.phone,   'v-phone');
+      val(user.city,    'v-city');
+      val(user.address, 'v-address');
+    }
+    renderProfile();
+    updateCartBadge();
+
+    // Ocultar tarjeta de dirección para admins
+    (function() {
+      const isAdmin = user.rol === 'admin' || user.rol === 'administrador';
+      const cardAddress = document.getElementById('card-address');
+      if (cardAddress) cardAddress.style.display = isAdmin ? 'none' : '';
+    })();
+
+    // ── Cargar datos frescos del servidor ──
+    (async function fetchFreshData() {
+      try {
+        const session = JSON.parse(localStorage.getItem('nt_session') || 'null');
+        const isAdmin = user.rol === 'admin' || user.rol === 'administrador';
+        const cedula  = (session && session.administrador && session.administrador.cedula)
+                     || (session && session.cliente       && session.cliente.cedula)
+                     || user.cedula;
+        if (!cedula) return;
+
+        const endpoint = isAdmin ? '/administradores/' : '/clientes/';
+        const datos    = await apiFetch(endpoint + cedula);
+        if (!datos) return;
+
+        user.cedula  = datos.cedula;
+        user.name    = ((datos.nombre || '') + (datos.apellido ? ' ' + datos.apellido : '')).trim() || user.name;
+        user.phone   = datos.telefono           || user.phone;
+        user.email   = datos.correo_electronico || user.email;
+        if (!isAdmin) {
+          user.city    = datos.ciudad    || user.city;
+          user.address = datos.direccion || user.address;
+        }
+        localStorage.setItem('nt_user', JSON.stringify(user));
+
+        if (session) {
+          const key = isAdmin ? 'administrador' : 'cliente';
+          if (session[key]) {
+            Object.assign(session[key], datos);
+            localStorage.setItem('nt_session', JSON.stringify(session));
+          }
+        }
+        renderProfile();
+      } catch(e) { console.warn('No se pudo refrescar perfil:', e.message); }
+    })();
+
+    // ── Edit / Save / Cancel ──
+    function startEdit(section) {
+      const card = document.getElementById('card-' + section);
+      card.classList.add('editing');
+      document.getElementById('view-'       + section).style.display = 'none';
+      document.getElementById('edit-'       + section).style.display = 'block';
+      document.getElementById('btn-edit-'   + section).style.display = 'none';
+      document.getElementById('btn-save-'   + section).style.display = 'flex';
+      document.getElementById('btn-cancel-' + section).style.display = 'flex';
+
+      if (section === 'personal') {
+        document.getElementById('e-name').value  = user.name  || '';
+        document.getElementById('e-email').value = user.email || '';
+        document.getElementById('e-phone').value = user.phone || '';
+      } else {
+        document.getElementById('e-city').value    = user.city    || '';
+        document.getElementById('e-address').value = user.address || '';
+      }
+    }
+
+    function cancelEdit(section) {
+      document.getElementById('card-' + section).classList.remove('editing');
+      document.getElementById('view-'       + section).style.display = 'block';
+      document.getElementById('edit-'       + section).style.display = 'none';
+      document.getElementById('btn-edit-'   + section).style.display = 'flex';
+      document.getElementById('btn-save-'   + section).style.display = 'none';
+      document.getElementById('btn-cancel-' + section).style.display = 'none';
+      // clear errors
+      ['e-name','e-email','e-phone','e-city','e-address'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) clearInputError(el);
+      });
+    }
+
+    function saveEdit(section) {
+      let valid = true;
+
+      if (section === 'personal') {
+        const nameEl  = document.getElementById('e-name');
+        const emailEl = document.getElementById('e-email');
+        const phoneEl = document.getElementById('e-phone');
+        const name  = nameEl.value.trim();
+        const email = emailEl.value.trim();
+        const phone = phoneEl.value.trim();
+
+        clearInputError(nameEl); clearInputError(emailEl); clearInputError(phoneEl);
+
+        if (!name) { showInputError(nameEl, 'El nombre es obligatorio.'); valid = false; }
+        else if (!isOnlyLetters(name)) { showInputError(nameEl, 'Solo letras permitidas (sin números).'); valid = false; }
+
+        if (!email) { showInputError(emailEl, 'El correo es obligatorio.'); valid = false; }
+        else if (!isValidEmail(email)) { showInputError(emailEl, 'Formato inválido (ej: tu@correo.com).'); valid = false; }
+
+        if (!phone) { showInputError(phoneEl, 'El teléfono es obligatorio.'); valid = false; }
+        else if (!isValidPhone(phone)) { showInputError(phoneEl, 'Solo números (7-15 dígitos).'); valid = false; }
+
+        if (!valid) return;
+
+        // Split name into nombre/apellido
+        const parts = name.split(' ');
+        const nombre   = parts[0] || '';
+        const apellido = parts.slice(1).join(' ') || '';
+
+        const payload = { nombre, apellido, correo_electronico: email, telefono: phone };
+        _callUpdateAPI(payload, () => {
+          user.name = name; user.email = email; user.phone = phone;
+          localStorage.setItem('nt_user', JSON.stringify(user));
+          cancelEdit(section);
+          renderProfile();
+          showToast('Datos personales actualizados.', 'success');
+        });
+
+      } else {
+        const cityEl    = document.getElementById('e-city');
+        const addressEl = document.getElementById('e-address');
+        const city    = cityEl.value.trim();
+        const address = addressEl.value.trim();
+
+        clearInputError(cityEl); clearInputError(addressEl);
+
+        if (!city) { showInputError(cityEl, 'La ciudad es obligatoria.'); valid = false; }
+        else if (!isOnlyLetters(city)) { showInputError(cityEl, 'Solo letras permitidas (sin números).'); valid = false; }
+
+        if (!address) { showInputError(addressEl, 'La dirección es obligatoria.'); valid = false; }
+
+        if (!valid) return;
+
+        const payload = { ciudad: city, direccion: address };
+        _callUpdateAPI(payload, () => {
+          user.city = city; user.address = address;
+          localStorage.setItem('nt_user', JSON.stringify(user));
+          cancelEdit(section);
+          renderProfile();
+          showToast('Dirección actualizada.', 'success');
+        });
+      }
+    }
+
+    async function _callUpdateAPI(payload, onSuccess) {
+      const cedula = user.cedula;
+      if (!cedula) {
+        // No cedula stored — just save locally
+        onSuccess();
+        return;
+      }
+      try {
+        await apiFetch('/clientes/' + cedula, {
+          method: 'PUT',
+          body: JSON.stringify(payload)
+        });
+        // Sync session
+        const session = typeof Auth !== 'undefined' ? (JSON.parse(localStorage.getItem('nt_session') || 'null')) : null;
+        if (session && session.cliente) {
+          Object.assign(session.cliente, payload);
+          localStorage.setItem('nt_session', JSON.stringify(session));
+        }
+        onSuccess();
+      } catch(e) {
+        showToast(e.message || 'Error al guardar en el servidor.', 'error');
+      }
+    }
+
+    // ── Delete account ──
+    document.getElementById('deleteBtn').addEventListener('click', () => {
+      document.getElementById('confirmOverlay').classList.add('open');
+    });
+    function closeConfirm() {
+      document.getElementById('confirmOverlay').classList.remove('open');
+    }
+    function confirmDelete() {
+      localStorage.removeItem('nt_user');
+      window.location.href = './index.html';
+    }
+    document.getElementById('confirmOverlay').addEventListener('click', e => {
+      if (e.target === e.currentTarget) closeConfirm();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+:root {
+  /* Brand */
+  --accent:       #00e5ff;
+  --accent-dim:   rgba(0, 229, 255, 0.12);
+  --accent-glow:  0 0 40px rgba(0,229,255,0.25);
+
+  /* Surface */
+  --bg:           #080c14;
+  --bg-2:         #0d1320;
+  --bg-3:         #121926;
+  --glass:        rgba(255,255,255,0.035);
+  --glass-hover:  rgba(255,255,255,0.065);
+  --border:       rgba(255,255,255,0.07);
+  --border-light: rgba(255,255,255,0.12);
+
+  /* Text */
+  --text-1:   #f0f4ff;
+  --text-2:   #8a9bb5;
+  --text-3:   #4d5f78;
+
+  /* Misc */
+  --shadow-sm:   0 2px 12px rgba(0,0,0,0.4);
+  --shadow-md:   0 8px 32px rgba(0,0,0,0.55);
+  --shadow-lg:   0 20px 60px rgba(0,0,0,0.7);
+  --radius-sm:   10px;
+  --radius-md:   18px;
+  --radius-lg:   28px;
+  --radius-xl:   40px;
+  --ease:        cubic-bezier(0.22, 1, 0.36, 1);
+  --t:           0.35s var(--ease);
+}

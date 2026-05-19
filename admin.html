@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NovaTech — Panel de Administración</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&family=Syne:wght@700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet">
+  <link rel="stylesheet" href="./css/style.css">
+
+</head>
+<body>
+
+  <div class="ambient ambient-1"></div>
+  <div class="ambient ambient-2"></div>
+
+  
+  <header class="header">
+    <div class="container navbar">
+      <div class="logo">Nova<span>Tech</span></div>
+      <nav class="nav-menu">
+        <a href="./index.html">Inicio</a>
+        <a href="./products.html">Productos</a>
+        <a href="./categories.html">Categorías</a>
+        <a href="./pedidos.html">Mis pedidos</a>
+        <a href="./admin.html" class="active">Admin</a>
+      </nav>
+      <div class="nav-actions" id="navActions"></div>
+    </div>
+  </header>
+
+  
+  <div class="admin-wrap">
+
+    
+    <aside class="sidebar">
+      <div class="sidebar-section">
+        <span class="sidebar-section-label">Resumen</span>
+        <div class="sidebar-item active" data-section="dashboard">
+          <i class="ri-dashboard-3-line"></i> Dashboard
+        </div>
+      </div>
+      <div class="sidebar-section">
+        <span class="sidebar-section-label">Catálogo</span>
+        <div class="sidebar-item" data-section="productos">
+          <i class="ri-box-3-line"></i> Productos
+        </div>
+        <div class="sidebar-item" data-section="categorias">
+          <i class="ri-folder-3-line"></i> Categorías
+        </div>
+        <div class="sidebar-item" data-section="inventario">
+          <i class="ri-stack-line"></i> Inventario
+        </div>
+      </div>
+      <div class="sidebar-section">
+        <span class="sidebar-section-label">Operaciones</span>
+        <div class="sidebar-item" data-section="pedidos">
+          <i class="ri-shopping-bag-3-line"></i> Pedidos
+        </div>
+        <div class="sidebar-item" data-section="envios">
+          <i class="ri-truck-line"></i> Envíos
+        </div>
+        <div class="sidebar-item" data-section="pagos">
+          <i class="ri-bank-card-line"></i> Pagos
+        </div>
+      </div>
+      <div class="sidebar-section">
+        <span class="sidebar-section-label">Usuarios</span>
+        <div class="sidebar-item" data-section="clientes">
+          <i class="ri-user-3-line"></i> Clientes
+        </div>
+        <div class="sidebar-item" data-section="administradores">
+          <i class="ri-shield-user-line"></i> Administradores
+        </div>
+      </div>
+    </aside>
+
+    
+    <main class="admin-main">
+
+      
+      <section class="admin-section visible" id="sec-dashboard">
+        <div class="page-header">
+          <div class="page-header-left">
+            <div class="page-eyebrow"><i class="ri-dashboard-3-line"></i> Panel</div>
+            <h2>Dashboard</h2>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon"><i class="ri-box-3-line"></i></div>
+            <div class="stat-label">Productos</div>
+            <div class="stat-value" id="dash-productos">—</div>
+            <div class="stat-delta">registrados en total</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon"><i class="ri-user-3-line"></i></div>
+            <div class="stat-label">Clientes</div>
+            <div class="stat-value" id="dash-clientes">—</div>
+            <div class="stat-delta">usuarios activos</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon"><i class="ri-shopping-bag-3-line"></i></div>
+            <div class="stat-label">Pedidos</div>
+            <div class="stat-value" id="dash-pedidos">—</div>
+            <div class="stat-delta">en el sistema</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon"><i class="ri-folder-3-line"></i></div>
+            <div class="stat-label">Categorías</div>
+            <div class="stat-value" id="dash-categorias">—</div>
+            <div class="stat-delta">disponibles</div>
+          </div>
+        </div>
+
+        
+        <div class="panel">
+          <div class="panel-head">
+            <div class="panel-title"><i class="ri-flashlight-line"></i> Accesos Rápidos</div>
+          </div>
+          <div style="display:grid; grid-template-columns: repeat(auto-fill, minmax(200px,1fr)); gap:1rem; padding:1.8rem;">
+            <div class="sidebar-item" style="background:var(--bg-3); border:1px solid var(--border); border-radius:var(--radius-sm);" data-section="productos">
+              <i class="ri-add-box-line" style="color:var(--accent)"></i> Nuevo producto
+            </div>
+            <div class="sidebar-item" style="background:var(--bg-3); border:1px solid var(--border); border-radius:var(--radius-sm);" data-section="categorias">
+              <i class="ri-folder-add-line" style="color:var(--accent)"></i> Nueva categoría
+            </div>
+            <div class="sidebar-item" style="background:var(--bg-3); border:1px solid var(--border); border-radius:var(--radius-sm);" data-section="pedidos">
+              <i class="ri-shopping-bag-3-line" style="color:var(--accent)"></i> Ver pedidos
+            </div>
+            <div class="sidebar-item" style="background:var(--bg-3); border:1px solid var(--border); border-radius:var(--radius-sm);" data-section="inventario">
+              <i class="ri-stack-line" style="color:var(--accent)"></i> Gestionar stock
+            </div>
+          </div>
+        </div>
+      </section>
+
+      
+      <section class="admin-section" id="sec-productos">
+        <div class="page-header">
+          <div class="page-header-left">
+            <div class="page-eyebrow"><i class="ri-box-3-line"></i> Catálogo</div>
+            <h2>Productos</h2>
+          </div>
+          <button class="btn-sm btn-sm-primary" id="btnNuevoProducto">
+            <i class="ri-add-line"></i> Nuevo producto
+          </button>
+        </div>
+        <div class="panel">
+          <div class="panel-head">
+            <div class="panel-title"><i class="ri-list-check-2"></i> Listado</div>
+            <div class="panel-actions">
+              <div class="search-wrap">
+                <i class="ri-search-2-line"></i>
+                <input type="text" id="searchProducto" placeholder="Buscar producto…">
+              </div>
+              <button class="btn-sm btn-sm-ghost" onclick="loadProductos()"><i class="ri-refresh-line"></i></button>
+            </div>
+          </div>
+          <div id="tableProductos"><div class="empty-state"><i class="ri-loader-4-line"></i><p>Cargando…</p></div></div>
+        </div>
+      </section>
+
+      
+      <section class="admin-section" id="sec-categorias">
+        <div class="page-header">
+          <div class="page-header-left">
+            <div class="page-eyebrow"><i class="ri-folder-3-line"></i> Catálogo</div>
+            <h2>Categorías</h2>
+          </div>
+          <button class="btn-sm btn-sm-primary" id="btnNuevaCategoria">
+            <i class="ri-add-line"></i> Nueva categoría
+          </button>
+        </div>
+        <div class="panel">
+          <div class="panel-head">
+            <div class="panel-title"><i class="ri-list-check-2"></i> Listado</div>
+            <div class="panel-actions">
+              <button class="btn-sm btn-sm-ghost" onclick="loadCategorias()"><i class="ri-refresh-line"></i></button>
+            </div>
+          </div>
+          <div id="tableCategorias"><div class="empty-state"><i class="ri-loader-4-line"></i><p>Cargando…</p></div></div>
+        </div>
+      </section>
+
+      
+      <section class="admin-section" id="sec-inventario">
+        <div class="page-header">
+          <div class="page-header-left">
+            <div class="page-eyebrow"><i class="ri-stack-line"></i> Catálogo</div>
+            <h2>Inventario</h2>
+          </div>
+          <button class="btn-sm btn-sm-primary" id="btnNuevoInventario">
+            <i class="ri-add-line"></i> Agregar stock
+          </button>
+        </div>
+        <div class="panel">
+          <div class="panel-head">
+            <div class="panel-title"><i class="ri-list-check-2"></i> Stock actual</div>
+            <div class="panel-actions">
+              <button class="btn-sm btn-sm-ghost" onclick="loadInventario()"><i class="ri-refresh-line"></i></button>
+            </div>
+          </div>
+          <div id="tableInventario"><div class="empty-state"><i class="ri-loader-4-line"></i><p>Cargando…</p></div></div>
+        </div>
+      </section>
+
+      
+      <section class="admin-section" id="sec-pedidos">
+        <div class="page-header">
+          <div class="page-header-left">
+            <div class="page-eyebrow"><i class="ri-shopping-bag-3-line"></i> Operaciones</div>
+            <h2>Pedidos</h2>
+          </div>
+          <button class="btn-sm btn-sm-ghost" onclick="loadPedidos()"><i class="ri-refresh-line"></i> Actualizar</button>
+        </div>
+        <div class="panel">
+          <div class="panel-head">
+            <div class="panel-title"><i class="ri-list-check-2"></i> Todos los pedidos</div>
+            <div class="panel-actions">
+              <div class="search-wrap">
+                <i class="ri-search-2-line"></i>
+                <input type="text" id="searchPedido" placeholder="Buscar pedido…">
+              </div>
+            </div>
+          </div>
+          <div id="tablePedidos"><div class="empty-state"><i class="ri-loader-4-line"></i><p>Cargando…</p></div></div>
+        </div>
+      </section>
+
+      
+      <section class="admin-section" id="sec-envios">
+        <div class="page-header">
+          <div class="page-header-left">
+            <div class="page-eyebrow"><i class="ri-truck-line"></i> Operaciones</div>
+            <h2>Envíos</h2>
+          </div>
+          <button class="btn-sm btn-sm-primary" id="btnNuevoEnvio">
+            <i class="ri-add-line"></i> Nuevo envío
+          </button>
+        </div>
+        <div class="panel">
+          <div class="panel-head">
+            <div class="panel-title"><i class="ri-list-check-2"></i> Seguimiento</div>
+            <div class="panel-actions">
+              <button class="btn-sm btn-sm-ghost" onclick="loadEnvios()"><i class="ri-refresh-line"></i></button>
+            </div>
+          </div>
+          <div id="tableEnvios"><div class="empty-state"><i class="ri-loader-4-line"></i><p>Cargando…</p></div></div>
+        </div>
+      </section>
+
+      
+      <section class="admin-section" id="sec-pagos">
+        <div class="page-header">
+          <div class="page-header-left">
+            <div class="page-eyebrow"><i class="ri-bank-card-line"></i> Operaciones</div>
+            <h2>Pagos</h2>
+          </div>
+          <button class="btn-sm btn-sm-ghost" onclick="loadPagos()"><i class="ri-refresh-line"></i> Actualizar</button>
+        </div>
+        <div class="panel">
+          <div class="panel-head">
+            <div class="panel-title"><i class="ri-list-check-2"></i> Historial</div>
+          </div>
+          <div id="tablePagos"><div class="empty-state"><i class="ri-loader-4-line"></i><p>Cargando…</p></div></div>
+        </div>
+      </section>
+
+      
+      <section class="admin-section" id="sec-clientes">
+        <div class="page-header">
+          <div class="page-header-left">
+            <div class="page-eyebrow"><i class="ri-user-3-line"></i> Usuarios</div>
+            <h2>Clientes</h2>
+          </div>
+          <button class="btn-sm btn-sm-ghost" onclick="loadClientes()"><i class="ri-refresh-line"></i> Actualizar</button>
+        </div>
+        <div class="panel">
+          <div class="panel-head">
+            <div class="panel-title"><i class="ri-list-check-2"></i> Listado de clientes</div>
+            <div class="panel-actions">
+              <div class="search-wrap">
+                <i class="ri-search-2-line"></i>
+                <input type="text" id="searchCliente" placeholder="Buscar cliente…">
+              </div>
+            </div>
+          </div>
+          <div id="tableClientes"><div class="empty-state"><i class="ri-loader-4-line"></i><p>Cargando…</p></div></div>
+        </div>
+      </section>
+
+      
+      <section class="admin-section" id="sec-administradores">
+        <div class="page-header">
+          <div class="page-header-left">
+            <div class="page-eyebrow"><i class="ri-shield-user-line"></i> Usuarios</div>
+            <h2>Administradores</h2>
+          </div>
+          <button class="btn-sm btn-sm-primary" id="btnNuevoAdmin">
+            <i class="ri-add-line"></i> Nuevo admin
+          </button>
+        </div>
+        <div class="panel">
+          <div class="panel-head">
+            <div class="panel-title"><i class="ri-list-check-2"></i> Equipo administrativo</div>
+            <div class="panel-actions">
+              <button class="btn-sm btn-sm-ghost" onclick="loadAdministradores()"><i class="ri-refresh-line"></i></button>
+            </div>
+          </div>
+          <div id="tableAdministradores"><div class="empty-state"><i class="ri-loader-4-line"></i><p>Cargando…</p></div></div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+  
+  <div class="modal-overlay" id="modalProducto">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="modalProductoTitle">Nuevo Producto</h3>
+        <div class="modal-close" onclick="closeModal('modalProducto')"><i class="ri-close-line"></i></div>
+      </div>
+      <div class="form-grid">
+        <div class="form-field">
+          <label>Código *</label>
+          <input type="text" id="p_codigo" placeholder="ej: PROD-001">
+        </div>
+        <div class="form-field">
+          <label>Nombre *</label>
+          <input type="text" id="p_nombre" placeholder="Nombre del producto">
+        </div>
+        <div class="form-field">
+          <label>Precio</label>
+          <input type="number" id="p_precio" placeholder="0.00" step="0.01">
+        </div>
+        <div class="form-field">
+          <label>Categoría *</label>
+          <select id="p_categoria"><option value="">Seleccionar…</option></select>
+        </div>
+        <div class="form-field" style="grid-column:1/-1">
+          <label>Descripción</label>
+          <textarea id="p_descripcion" placeholder="Descripción breve del producto…"></textarea>
+        </div>
+      </div>
+      <div class="form-footer">
+        <button class="btn-sm btn-sm-ghost" onclick="closeModal('modalProducto')">Cancelar</button>
+        <button class="btn-sm btn-sm-primary" id="btnGuardarProducto">Guardar</button>
+      </div>
+    </div>
+  </div>
+
+  
+  <div class="modal-overlay" id="modalCategoria">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="modalCategoriaTitle">Nueva Categoría</h3>
+        <div class="modal-close" onclick="closeModal('modalCategoria')"><i class="ri-close-line"></i></div>
+      </div>
+      <div class="form-grid single">
+        <div class="form-field">
+          <label>Nombre *</label>
+          <input type="text" id="c_nombre" placeholder="ej: Celulares">
+        </div>
+        <div class="form-field">
+          <label>Descripción</label>
+          <textarea id="c_descripcion" placeholder="Descripción de la categoría…"></textarea>
+        </div>
+      </div>
+      <div class="form-footer">
+        <button class="btn-sm btn-sm-ghost" onclick="closeModal('modalCategoria')">Cancelar</button>
+        <button class="btn-sm btn-sm-primary" id="btnGuardarCategoria">Guardar</button>
+      </div>
+    </div>
+  </div>
+
+  
+  <div class="modal-overlay" id="modalInventario">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="modalInventarioTitle">Agregar Stock</h3>
+        <div class="modal-close" onclick="closeModal('modalInventario')"><i class="ri-close-line"></i></div>
+      </div>
+      <div class="form-grid">
+        <div class="form-field">
+          <label>Producto *</label>
+          <select id="inv_producto"><option value="">Seleccionar…</option></select>
+        </div>
+        <div class="form-field">
+          <label>Cantidad *</label>
+          <input type="number" id="inv_cantidad" placeholder="0" min="0">
+        </div>
+      </div>
+      <div class="form-footer">
+        <button class="btn-sm btn-sm-ghost" onclick="closeModal('modalInventario')">Cancelar</button>
+        <button class="btn-sm btn-sm-primary" id="btnGuardarInventario">Guardar</button>
+      </div>
+    </div>
+  </div>
+
+  
+  <div class="modal-overlay" id="modalAdmin">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="modalAdminTitle">Nuevo Administrador</h3>
+        <div class="modal-close" onclick="closeModal('modalAdmin')"><i class="ri-close-line"></i></div>
+      </div>
+      <div class="form-grid">
+        <div class="form-field">
+          <label>Cédula *</label>
+          <input type="number" id="a_cedula" placeholder="123456789">
+        </div>
+        <div class="form-field">
+          <label>Correo *</label>
+          <input type="email" id="a_correo" placeholder="admin@novatech.com">
+        </div>
+        <div class="form-field">
+          <label>Nombre *</label>
+          <input type="text" id="a_nombre" placeholder="Nombre">
+        </div>
+        <div class="form-field">
+          <label>Apellido</label>
+          <input type="text" id="a_apellido" placeholder="Apellido">
+        </div>
+        <div class="form-field">
+          <label>Teléfono</label>
+          <input type="text" id="a_telefono" placeholder="+57 300 000 0000">
+        </div>
+        <div class="form-field">
+          <label>Estado</label>
+          <select id="a_estado">
+            <option value="activo">Activo</option>
+            <option value="inactivo">Inactivo</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-footer">
+        <button class="btn-sm btn-sm-ghost" onclick="closeModal('modalAdmin')">Cancelar</button>
+        <button class="btn-sm btn-sm-primary" id="btnGuardarAdmin">Guardar</button>
+      </div>
+    </div>
+  </div>
+
+  
+  <div class="modal-overlay" id="modalEnvio">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="modalEnvioTitle">Nuevo Envío</h3>
+        <div class="modal-close" onclick="closeModal('modalEnvio')"><i class="ri-close-line"></i></div>
+      </div>
+      <div class="form-grid">
+        <div class="form-field">
+          <label>ID Pedido *</label>
+          <input type="number" id="e_pedido" placeholder="ID del pedido">
+        </div>
+        <div class="form-field" id="e_cliente_info" style="grid-column:1/-1;display:none">
+          <div style="font-size:.8rem;color:var(--text-2);background:var(--bg-3);border:1px solid var(--border);border-radius:var(--radius-sm);padding:.6rem 1rem;" id="e_cliente_hint">—</div>
+        </div>
+        <div class="form-field" style="grid-column:1/-1">
+          <label>Dirección de entrega *</label>
+          <input type="text" id="e_direccion" placeholder="Se autocompleta desde el cliente…">
+        </div>
+        <div class="form-field">
+          <label>Estado</label>
+          <select id="e_estado">
+            <option value="pendiente">Pendiente</option>
+            <option value="enviado">Enviado</option>
+            <option value="entregado">Entregado</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-footer">
+        <button class="btn-sm btn-sm-ghost" onclick="closeModal('modalEnvio')">Cancelar</button>
+        <button class="btn-sm btn-sm-primary" id="btnGuardarEnvio">Guardar</button>
+      </div>
+    </div>
+  </div>
+
+  
+  <div class="modal-overlay" id="modalConfirm">
+    <div class="modal-box confirm-box">
+      <div class="confirm-icon"><i class="ri-delete-bin-6-line"></i></div>
+      <h3>¿Eliminar registro?</h3>
+      <p id="confirmMsg">Esta acción no se puede deshacer.</p>
+      <div class="form-footer confirm-footer">
+        <button class="btn-sm btn-sm-ghost" onclick="closeModal('modalConfirm')">Cancelar</button>
+        <button class="btn-sm" id="btnConfirmDelete" style="background:rgba(239,68,68,0.15);border:1px solid rgba(239,68,68,0.35);color:#f87171;">
+          <i class="ri-delete-bin-6-line"></i> Eliminar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  
+  <div id="toast"><i id="toastIcon"></i><span id="toastMsg"></span></div>
+
+  <!-- ── Modal Imágenes de Producto ── -->
+  <div class="modal-overlay" id="modalImagenes">
+    <div class="modal-box" style="max-width:560px">
+      <div class="modal-head">
+        <h3 id="imgModalTitle">Imágenes del producto</h3>
+        <div class="modal-close" onclick="closeModal('modalImagenes')"><i class="ri-close-line"></i></div>
+      </div>
+
+      <div style="display:flex;gap:0.6rem;margin-bottom:0.8rem;align-items:flex-end">
+        <div class="form-field" style="flex:1;margin:0">
+          <label>URL de la imagen *</label>
+          <input type="url" id="imgUrl" placeholder="https://ejemplo.com/foto.jpg">
+        </div>
+        <div class="form-field" style="flex:0.6;margin:0">
+          <label>Texto alternativo</label>
+          <input type="text" id="imgAlt" placeholder="descripción">
+        </div>
+        <button class="btn-sm btn-sm-primary" onclick="addImgFromInput()" style="flex-shrink:0;height:38px">
+          <i class="ri-add-line"></i> Agregar
+        </button>
+      </div>
+
+      <div id="imgLista" style="max-height:340px;overflow-y:auto;display:flex;flex-direction:column;gap:0.5rem;margin-bottom:1rem"></div>
+
+      <div class="form-footer">
+        <button class="btn-sm btn-sm-ghost" onclick="closeModal('modalImagenes')">Cancelar</button>
+        <button class="btn-sm btn-sm-primary" onclick="guardarImagenes()">
+          <i class="ri-save-line"></i> Guardar imágenes
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <style>
+    .img-item {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      padding: 0.6rem 0.8rem;
+      background: var(--glass);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+    .img-item img {
+      width: 52px; height: 52px;
+      object-fit: cover;
+      border-radius: 6px;
+      background: var(--bg-3);
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .img-item-info {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+    .img-item-url {
+      font-size: 0.78rem;
+      color: var(--text-2);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .img-item-alt { font-size: 0.72rem; color: var(--text-3); }
+    .img-item-badge {
+      display: inline-block;
+      font-size: 0.65rem;
+      font-weight: 700;
+      padding: 0.1rem 0.5rem;
+      border-radius: 20px;
+      background: rgba(0,229,255,0.1);
+      color: var(--accent);
+      border: 1px solid rgba(0,229,255,0.25);
+      width: fit-content;
+    }
+    .img-item-actions {
+      display: flex;
+      gap: 0.4rem;
+      flex-shrink: 0;
+    }
+    .img-item-actions button {
+      width: 30px; height: 30px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--glass);
+      color: var(--text-2);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      font-size: 0.9rem;
+      transition: var(--t);
+    }
+    .img-item-actions button:hover { background: var(--glass-hover); color: var(--text-1); }
+    .img-item-actions button.danger { color: #f87171; border-color: rgba(239,68,68,0.3); }
+    .img-item-actions button.danger:hover { background: rgba(239,68,68,0.1); }
+  </style>
+
+  <script src="./js/api.js"></script>
+  <script src="./js/navbar-auth.js"></script>
+  <script src="./js/admin.js"></script>
+</body>
+</html>

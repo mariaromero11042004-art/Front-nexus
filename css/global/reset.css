@@ -1,0 +1,8 @@
+*, *::before, *::after {
+  margin: 0; padding: 0;
+  box-sizing: border-box;
+}
+img, video { width: 100%; display: block; }
+button, input { border: none; outline: none; background: none; font-family: inherit; cursor: pointer; }
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }

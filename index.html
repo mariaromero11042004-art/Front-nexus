@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NovaTech — Tecnología Premium</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&family=Syne:wght@700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet">
+
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+
+  <div class="ambient ambient-1"></div>
+  <div class="ambient ambient-2"></div>
+
+  <header class="header">
+    <div class="container navbar">
+
+      <div class="logo">
+        Nova<span>Tech</span>
+      </div>
+
+      <nav class="nav-menu">
+        <a href="./index.html" class="active">Inicio</a>
+        <a href="./products.html">Productos</a>
+        <a href="./categories.html">Categorías</a>
+        <a href="./resenas.html">Mis reseñas</a>
+        <a href="./pedidos.html">Mis pedidos</a>
+      </nav>
+
+      <div class="nav-actions" id="navActions"></div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+
+      <div class="hero-top">
+
+        <div class="hero-eyebrow">
+          <i class="ri-bard-fill"></i>
+          Nueva colección 2026
+        </div>
+
+        <h1>
+          Tecnología<br>
+          <span class="highlight">premium</span><br>
+          para el futuro.
+        </h1>
+
+        <p>
+          Dispositivos modernos para productividad,
+          entretenimiento y experiencias digitales de nueva generación.
+        </p>
+
+        <div class="hero-buttons">
+          <a href="./products.html" class="btn-primary">
+            <i class="ri-arrow-right-line"></i>
+            Explorar productos
+          </a>
+          <a href="./products.html" class="btn-secondary">
+            Ver catálogo
+          </a>
+        </div>
+
+      </div>
+
+  </section>
+
+  <section class="categories">
+    <div class="container">
+      <div class="categories-wrapper" id="categoriesPills">
+        <!-- cargadas dinámicamente desde la API -->
+      </div>
+    </div>
+  </section>
+
+  <script src="./js/api.js"></script>
+  <script src="./js/app.js"></script>
+  <script>updateCartBadge();</script>
+  <script src="./js/navbar-auth.js"></script>
+  <script>
+    // Íconos por nombre de categoría (fallback al genérico)
+    const CAT_ICONS = {
+      'celulares':     'ri-smartphone-line',
+      'computadores':  'ri-computer-line',
+      'televisores':   'ri-tv-line',
+      'gaming':        'ri-gamepad-line',
+      'accesorios':    'ri-headphone-line',
+      'smartwatch':    'ri-watch-line',
+      'tablets':       'ri-tablet-line',
+      'audio':         'ri-music-line',
+      'cámaras':       'ri-camera-line',
+      'camaras':       'ri-camera-line',
+    };
+
+    async function loadCategoriasIndex() {
+      const wrapper = document.getElementById('categoriesPills');
+      if (!wrapper) return;
+      try {
+        const cats = await Categorias.getAll();
+        if (!cats || !cats.length) return;
+        wrapper.innerHTML = '';
+        cats.forEach(function(cat) {
+          const nombre = cat.nombre_categoria || cat.nombre || '';
+          if (!nombre) return;
+          const key  = nombre.toLowerCase();
+          const icon = CAT_ICONS[key] || 'ri-price-tag-3-line';
+          const pill = document.createElement('a');
+          pill.href      = './categories.html#' + encodeURIComponent(nombre);
+          pill.className = 'category-pill';
+          pill.innerHTML = '<i class="' + icon + '"></i><span>' + nombre + '</span>';
+          wrapper.appendChild(pill);
+        });
+      } catch(e) {
+        console.warn('[index] No se pudieron cargar categorías:', e.message);
+      }
+    }
+
+    if (typeof Categorias !== 'undefined') loadCategoriasIndex();
+  </script>
+</body>
+</html>

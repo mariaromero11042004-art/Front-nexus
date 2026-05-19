@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NovaTech — Crear cuenta</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&family=Syne:wght@700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body class="auth-body">
+
+  <div class="ambient ambient-1"></div>
+  <div class="ambient ambient-2"></div>
+
+  <a href="./index.html" class="auth-back">
+    <i class="ri-arrow-left-line"></i>
+    NovaTech
+  </a>
+
+  <div class="auth-wrapper">
+
+    <!-- Left panel -->
+    <div class="auth-panel">
+      <div class="auth-panel-content">
+        <div class="auth-panel-logo">Nova<span>Tech</span></div>
+        <h2>Únete a<br>NovaTech.</h2>
+        <p>Crea tu cuenta y disfruta de envíos exclusivos, ofertas y seguimiento de pedidos.</p>
+
+        <div class="auth-benefits">
+          <div class="auth-benefit">
+            <div class="auth-benefit-icon"><i class="ri-truck-line"></i></div>
+            <div>
+              <strong>Envío gratis</strong>
+              <small>En pedidos mayores a $200.000</small>
+            </div>
+          </div>
+          <div class="auth-benefit">
+            <div class="auth-benefit-icon"><i class="ri-shield-check-line"></i></div>
+            <div>
+              <strong>Garantía extendida</strong>
+              <small>Productos 100% originales</small>
+            </div>
+          </div>
+          <div class="auth-benefit">
+            <div class="auth-benefit-icon"><i class="ri-heart-line"></i></div>
+            <div>
+              <strong>Lista de deseos</strong>
+              <small>Guarda tus productos favoritos</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right panel — form -->
+    <div class="auth-form-panel">
+      <div class="auth-form-inner">
+
+        <div class="auth-form-header">
+          <div class="label">Registro</div>
+          <h1>Crear cuenta</h1>
+          <p>¿Ya tienes cuenta? <a href="./login.html">Ingresar</a></p>
+        </div>
+
+        <div class="auth-fields">
+
+          <div class="field-group">
+            <label for="regCedula">Cédula</label>
+            <div class="field-input">
+              <i class="ri-id-card-line"></i>
+              <input type="number" id="regCedula" placeholder="123456789" autocomplete="off">
+            </div>
+          </div>
+
+          <div class="fields-row">
+            <div class="field-group">
+              <label for="firstName">Nombre</label>
+              <div class="field-input">
+                <i class="ri-user-line"></i>
+                <input type="text" id="firstName" placeholder="Juan" autocomplete="given-name">
+              </div>
+            </div>
+            <div class="field-group">
+              <label for="lastName">Apellido</label>
+              <div class="field-input">
+                <i class="ri-user-line"></i>
+                <input type="text" id="lastName" placeholder="Ramírez" autocomplete="family-name">
+              </div>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="regEmail">Correo electrónico</label>
+            <div class="field-input">
+              <i class="ri-mail-line"></i>
+              <input type="email" id="regEmail" placeholder="tu@correo.com" autocomplete="email">
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="regPassword">Contraseña</label>
+            <div class="field-input">
+              <i class="ri-lock-line"></i>
+              <input type="password" id="regPassword" placeholder="Mínimo 8 caracteres" autocomplete="new-password">
+              <button type="button" class="field-eye" id="toggleRegPassword">
+                <i class="ri-eye-off-line"></i>
+              </button>
+            </div>
+            <div class="password-strength" id="strengthBar">
+              <div class="strength-track"><div class="strength-fill" id="strengthFill"></div></div>
+              <span id="strengthLabel"></span>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="confirmPassword">Confirmar contraseña</label>
+            <div class="field-input">
+              <i class="ri-lock-line"></i>
+              <input type="password" id="confirmPassword" placeholder="Repite tu contraseña" autocomplete="new-password">
+              <button type="button" class="field-eye" id="toggleConfirmPassword">
+                <i class="ri-eye-off-line"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="regPhone">Teléfono</label>
+            <div class="field-input">
+              <i class="ri-phone-line"></i>
+              <input type="tel" id="regPhone" placeholder="300 123 4567" autocomplete="tel">
+            </div>
+          </div>
+
+          <div class="fields-row">
+            <div class="field-group">
+              <label for="regCity">Ciudad</label>
+              <div class="field-input">
+                <i class="ri-map-pin-line"></i>
+                <input type="text" id="regCity" placeholder="Bogotá" autocomplete="address-level2">
+              </div>
+            </div>
+            <div class="field-group">
+              <label for="regAddress">Dirección</label>
+              <div class="field-input">
+                <i class="ri-home-line"></i>
+                <input type="text" id="regAddress" placeholder="Cra 7 # 32-16" autocomplete="street-address">
+              </div>
+            </div>
+          </div>
+
+          <button class="btn-auth" id="registerBtn">
+            <span>Crear mi cuenta</span>
+            <i class="ri-arrow-right-line"></i>
+          </button>
+
+          <div class="auth-error" id="registerError" style="display:none;">
+            <i class="ri-error-warning-line"></i>
+            <span id="registerErrorMsg">Por favor completa todos los campos.</span>
+          </div>
+
+          <div class="auth-success" id="registerSuccess" style="display:none;">
+            <i class="ri-checkbox-circle-line"></i>
+            <span>¡Cuenta creada con éxito! Redirigiendo…</span>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+  <script src="./js/api.js"></script>
+  <script src="./js/auth.js"></script>
+</body>
+</html>
